@@ -45,9 +45,11 @@ export const about = [
 
 // Featured work cards (image grid, like a releases grid)
 export const featured = [
-  { title: 'Crossing Over', kind: 'Music & sound design · First Drop Theatre', year: '2024', image: '', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
-  { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
-  { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#theatre' },
+  // shape: 'wide' | 'tall' | 'mid' sets the image width in the gallery strip. image: '' shows a sky gradient.
+  { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', shape: 'wide', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
+  { title: 'Songs of Sleep', kind: 'Lullaby concert · singer & curator', year: '2020', shape: 'tall', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nnik.in/works/songs-of-sleep' },
+  { title: 'Crossing Over', kind: 'Music & sound design · First Drop Theatre', year: '2024', shape: 'mid', image: '', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
+  { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', shape: 'tall', image: '', link: '#theatre' },
 ];
 
 export const music = [

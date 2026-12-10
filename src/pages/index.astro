@@ -165,16 +165,16 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <h2 id="music-h" class="script">music</h2>
           <p class="aside">Carnatic · jazz · folk</p>
         </div>
-        <div class="cards">
-          {featured.map((c, i) => (
-            <a class={`card reveal t${i}`} href={c.link} target={c.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
-              <div class="card-img">
-                {c.image ? <img src={c.image} alt="" loading="lazy" /> : <div class="card-ph"><svg class="star big"><use href="#star" /></svg></div>}
-              </div>
-              <p class="card-cap">{c.title}</p>
-              <p class="card-kind">{c.kind} · {c.year}</p>
-            </a>
-          ))}
+        <div class="strip-wrap">
+          <div class="strip" tabindex="0" aria-label="Selected work, scrolls sideways">
+            {featured.map((c, i) => (
+              <a class={`fig fig-${c.shape || 'mid'} reveal`} href={c.link} target={c.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
+                <div class={`fig-im ${c.image ? '' : `sky sky${i % 2}`}`}>{c.image && <img src={c.image} alt="" loading="lazy" />}</div>
+                <p class="fig-cap"><span class="fig-n">{String(i + 1).padStart(2, '0')}</span><span class="fig-t">{c.title} <span class="fig-y">· {c.year}</span></span><span class="fig-k">{c.kind}</span></p>
+              </a>
+            ))}
+          </div>
+          <p class="strip-hint" aria-hidden="true"><span>{String(featured.length).padStart(2, '0')} works</span><span>scroll →</span></p>
         </div>
         <ul class="list">
           {music.map((m, i) => (
@@ -440,19 +440,28 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .press:hover { color: var(--rose); }
       .feature-text > p:not(.aside) { margin-bottom: 28px; font-size: 1.08em; }
 
-      /* MUSIC cards */
+      /* MUSIC: gallery strip (exhibition wall) */
       #music { position: relative; }
-      .cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); margin-bottom: 70px; }
-      .card { text-decoration: none; color: var(--ink); background: #fff; padding: 10px 10px 16px; box-shadow: 0 20px 40px -24px rgba(33,43,100,.55); position: relative; transition: transform .35s, opacity .8s; }
-      .card::before { content: ''; position: absolute; top: -11px; left: 50%; width: 86px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(142,166,226,.55); }
-      .card.t0 { transform: rotate(-2deg); } .card.t1 { transform: rotate(1.5deg) translateY(16px); } .card.t2 { transform: rotate(-1deg); }
-      .card:hover { transform: rotate(0) translateY(-6px) !important; }
-      .card-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--lilac); }
-      .card-img img { width: 100%; height: 100%; object-fit: cover; }
-      .card-ph { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(160deg, var(--peri), var(--lilac) 60%, #f3e3ee); color: #fff; }
-      .star.big { width: 60px; height: 60px; }
-      .card-cap { font-family: var(--script); font-size: 38px; line-height: 1.1; margin-top: 8px; color: #1a2268; }
-      .card-kind { font-size: 14px; font-style: italic; color: #4b5f8c; }
+      .strip-wrap { position: relative; z-index: 1; margin: 0 calc(50% - 50vw) 70px 0; }
+      .strip { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; padding-right: var(--pad); scrollbar-width: thin; scrollbar-color: rgba(26,35,80,.4) transparent; }
+      .strip:focus-visible { outline-offset: 6px; }
+      .fig { flex: none; scroll-snap-align: start; text-decoration: none; color: var(--ink); }
+      .fig-im { height: clamp(260px, 30vw, 380px); overflow: hidden; background: var(--lilac); }
+      .fig-wide .fig-im { width: clamp(340px, 36vw, 540px); }
+      .fig-tall .fig-im { width: clamp(200px, 19vw, 290px); }
+      .fig-mid .fig-im { width: clamp(280px, 28vw, 420px); }
+      .fig-im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s; filter: saturate(.92); }
+      .fig:hover .fig-im img { transform: scale(1.035); filter: saturate(1.05); }
+      .sky0 { background: linear-gradient(165deg, #8ea6e2, #c8c1ef 58%, #f1dce9); }
+      .sky1 { background: linear-gradient(200deg, #2f55a4, #8ea6e2 62%, #e9a8c0); }
+      .fig-cap { display: grid; grid-template-columns: 36px 1fr; gap: 2px 8px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+      .fig-n, .fig-y, .fig-k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+      .fig-n { color: var(--rose); padding-top: 4px; }
+      .fig-t { font-size: 19px; color: var(--night-dk); }
+      .fig-y { color: var(--muted); }
+      .fig-k { grid-column: 2; color: var(--muted); font-size: 10.5px; max-width: 34ch; }
+      .fig:hover .fig-t { color: var(--rose); }
+      .strip-hint { display: flex; justify-content: space-between; margin-right: max(var(--pad), calc((100vw - 1240px) / 2 + var(--pad))); font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
 
       /* lists */
       .list { list-style: none; position: relative; z-index: 1; }
@@ -587,8 +596,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         .poster { max-width: 420px; }
         .row { grid-template-columns: 1fr auto; gap: 4px 14px; }
         .row-when { grid-column: 1 / -1; }
-        .cards { grid-template-columns: 1fr; gap: 40px; }
-        .card.t1 { transform: rotate(1.5deg); }
         .list li, .theatre-list li { grid-template-columns: 1fr; gap: 2px; }
         .l-year { text-align: left; }
         .form { grid-template-columns: 1fr; }
