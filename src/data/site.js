@@ -30,7 +30,9 @@ export const now = [
 
 export const feature = {
   title: 'Songs of Sleep',
-  text: 'An intimate concert of lullabies from across India, inviting listeners to put their worries to bed for a while. Streamed live from Bangalore in 3D binaural audio.',
+  // Origin story from Open Magazine, "Sing Me to Sleep" (Akhila Krishnamurthy, July 2021)
+  text: 'An intimate concert of lullabies from across India, inviting listeners to put their worries to bed for a while. Deepthi and Akash Narendran began collecting lullabies in December 2018 and first sang the set at My Bodhi Tree, Bangalore, in 2019, where listeners were welcome to stretch out and drift off. It has since been streamed live in 3D binaural audio.',
+  press: { label: 'Read “Sing Me to Sleep”, Open Magazine', url: 'https://openthemagazine.com/feature/sing-me-to-sleep' },
   image: '/media/songs-of-sleep.webp',
   link: 'https://nnik.in/works/songs-of-sleep',
   linkLabel: 'Watch & listen',
@@ -50,6 +52,9 @@ export const featured = [
 
 export const music = [
   { title: 'Songs of Sleep', detail: 'Singer & curator', years: '2018 – present' },
+  // From the web, Dec 2026: Bangalore International Centre listing (Feb 2025) and TheatreRoom on Medium (Apr 2024)
+  { title: 'Spiralling into Desire', detail: 'Sound · movement and video work, Bangalore International Centre', years: '2025' },
+  { title: 'Crossing Over', detail: 'Music, sound design & vocals · First Drop Theatre', years: '2024' },
   { title: 'Strange Undertones', detail: 'Carnatic vocals & music consultant · Arts House, Melbourne', years: '2023' },
   { title: 'Ceremony of Longing', detail: 'Vocal coach', years: '2022' },
   { title: 'Amma Makkalu Yellinda Bartaare', detail: 'Music design', years: '2021' },
@@ -59,6 +64,9 @@ export const music = [
 
 export const theatre = [
   { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'perform' },
+  // From Pickle Factory's Holding Space season 5 page (Feb 2025)
+  { year: '2025', title: 'Shoot the Cameraman', company: 'AWA · As We Are (Luxembourg), Bangalore show', role: 'Guest performer', kind: 'perform' },
+  { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music & sound design', kind: 'music' },
   { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'perform' },
   { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'music' },
   { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager', kind: 'perform' },

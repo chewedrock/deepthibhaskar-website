@@ -156,6 +156,7 @@ const heroClouds = [cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cl
           <h2 id="feat-h" class="script">{feature.title.toLowerCase()}</h2>
           <p>{feature.text}</p>
           <a class="btn" href={feature.link} target="_blank" rel="noopener">{feature.linkLabel}</a>
+          {feature.press && <a class="press" href={feature.press.url} target="_blank" rel="noopener">{feature.press.label} ↗</a>}
         </div>
       </section>
 
@@ -436,6 +437,8 @@ const heroClouds = [cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cl
       .poster figcaption { position: absolute; bottom: 8px; left: 12px; color: var(--ink); font-size: 13px; font-style: italic; }
       .feature-text { position: relative; z-index: 1; }
       .feature-text .script { font-size: clamp(64px, 8vw, 118px); margin: 0 0 18px; }
+      .press { display: inline-block; margin: 14px 0 0 18px; font-style: italic; font-size: 15px; color: var(--night); text-underline-offset: 4px; }
+      .press:hover { color: var(--rose); }
       .feature-text > p:not(.aside) { margin-bottom: 28px; font-size: 1.08em; }
 
       /* MUSIC cards */
