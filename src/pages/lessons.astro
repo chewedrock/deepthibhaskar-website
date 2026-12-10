@@ -2,7 +2,7 @@
 // /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { lessons, steps, packages, courses, faq, payNote } from '../data/lessons.js';
+import { lessons, steps, packages, courses, faq, payNote, reduced } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
 const action = (p) => p.book || '#book';
 const label = () => 'Book →';
@@ -17,7 +17,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     <section class="lesson-hero">
       {clouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
       <div class="lh-inner">
-        <p class="hm-inline">(online · one-to-one · groups)</p>
+        <p class="hm-inline">(online · one-to-one)</p>
         <h1 class="script page-title">{lessons.title}</h1>
         <p class="lh-intro">{lessons.intro}</p>
         <ul class="for">{lessons.for.map((f) => <li>{f}</li>)}</ul>
@@ -40,7 +40,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <p class="pk-meta"><span>{p.count}</span><span>{p.length}</span></p>
             <h3 class="pk-name">{p.name}</h3>
             <p class="pk-note">{p.note}</p>
-            <p class="pk-price">{p.price || 'Fee on request'}</p>
+            <p class="pk-price">{p.price || 'Fee on request'}<span class="fare">reduced fare ✦</span></p>
             <a class="btn" href={action(p)} data-pick={p.name} target={p.book ? '_blank' : undefined} rel="noopener">{label()}</a>
             {p.featured && <span class="pk-flag">most chosen</span>}
           </article>
@@ -48,15 +48,32 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
       </div>
     </section>
 
+    <section class="wrap fare-wrap" aria-labelledby="fare-h">
+      <div class="fare-card reveal">
+        <div class="fare-tag"><span>Tarif</span><b>Ermäßigt</b><span>reduced</span></div>
+        <div class="fare-body">
+          <h2 id="fare-h" class="script">{reduced.title}</h2>
+          <p>{reduced.text}</p>
+          <table class="fare-table">
+            <thead><tr><th>Fare</th><th>Who</th></tr></thead>
+            <tbody>
+              <tr><td>Regular</td><td>Everyone</td></tr>
+              <tr class="hl"><td>Reduced ✦</td><td>Queer &amp; trans students</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap" id="courses" aria-labelledby="co-h">
-      <div class="sec-head"><span class="num">(03)</span><h2 id="co-h" class="script">courses</h2><p class="aside">small groups</p></div>
+      <div class="sec-head"><span class="num">(03)</span><h2 id="co-h" class="script">courses</h2><p class="aside">one-to-one</p></div>
       <ul class="course-list">
         {courses.map((c, i) => (
           <li class="reveal">
             <span class="l-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="co-name">{c.name}<small>{c.note}</small></span>
             <span class="co-len">{c.length}</span>
-            <span class="co-price">{c.price || 'Fee on request'}</span>
+            <span class="co-price">{c.price || 'Fee on request'}<span class="fare">reduced ✦</span></span>
             <a class="btn" href={action(c)} data-pick={c.name} target={c.book ? '_blank' : undefined} rel="noopener">Book →</a>
           </li>
         ))}
@@ -81,6 +98,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
           <fieldset class="full"><legend class="lab">Preferred time</legend>
             <div class="checks">{['Morning', 'Afternoon', 'Evening'].map((t) => <label class="chk"><input type="checkbox" name="times" value={t} /><span>{t}</span></label>)}</div>
           </fieldset>
+          <label class="full chk-line"><input type="checkbox" name="reduced" value="yes" /><span>I'd like the queer &amp; trans reduced fare</span></label>
           <label><span class="lab">Your time zone</span><input name="tz" id="btz" /></label>
           <label><span class="lab">Start from</span><input name="start" type="date" /></label>
           <label class="full"><span class="lab">Anything to share? (experience, goals)</span><textarea name="note" rows="3"></textarea></label>
@@ -117,6 +135,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
         `Time zone: ${f.get('tz') || '-'}`,
         `Start from: ${f.get('start') || 'flexible'}`,
+        `Reduced fare: ${f.get('reduced') ? 'yes' : 'no'}`,
         '', f.get('note') || '', '', `${f.get('name')}`, `${f.get('email')}`,
       ];
       location.href = `mailto:mail@deepthibhaskar.com?subject=${encodeURIComponent(`Lesson booking: ${f.get('what')}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
@@ -182,6 +201,21 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .bform button:hover { background: var(--rose); border-color: var(--rose); }
   .pay-note { border: 1px solid var(--line); padding: 22px; background: rgba(255,255,255,.35); display: grid; gap: 10px; }
   .pay-note a { color: var(--night-dk); text-underline-offset: 4px; }
+  .fare { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 400; color: var(--rose); margin-top: 2px; }
+  .fare-wrap { padding-block: 10px 40px !important; }
+  .fare-card { display: grid; grid-template-columns: 160px 1fr; border: 1px solid var(--night-dk); background: rgba(255,255,255,.5); }
+  .fare-tag { display: grid; align-content: center; justify-items: center; gap: 4px; background: var(--night-dk); color: var(--cream); padding: 20px 10px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+  .fare-tag b { font-size: 15px; font-weight: 700; color: #f1cf6e; letter-spacing: .08em; }
+  .fare-body { padding: 22px 26px 24px; display: grid; gap: 12px; }
+  .fare-body .script { font-size: var(--fs-quote); line-height: 1; }
+  .fare-table { border-collapse: collapse; width: 100%; max-width: 520px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .08em; text-transform: uppercase; }
+  .fare-table th { text-align: left; color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--night-dk); padding: 6px 8px 6px 0; }
+  .fare-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); color: var(--night-dk); }
+  .fare-table tr.hl td { background: rgba(176,77,120,.12); color: var(--rose); font-weight: 700; }
+  .fare-table tr.hl td:first-child { padding-left: 6px; }
+  .fare-also { font-size: var(--fs-small); color: var(--muted); }
+  .chk-line { display: flex !important; gap: 10px; align-items: center; cursor: pointer; font-size: var(--fs-small); }
+  .chk-line input { width: 18px; height: 18px; accent-color: var(--rose); }
   .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
   @media (max-width: 960px) {
     .packs { grid-template-columns: 1fr 1fr; }
@@ -197,5 +231,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     .pack + .pack { border-left: 0; border-top: 1px solid var(--line); }
     .course-list li { grid-template-columns: 1fr; gap: 6px; }
     .book-grid, .bform { grid-template-columns: 1fr; }
+    .fare-card { grid-template-columns: 1fr; }
+    .fare-tag { grid-auto-flow: column; justify-content: start; gap: 12px; padding: 10px 16px; }
   }
 </style>

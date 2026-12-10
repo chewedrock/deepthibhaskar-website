@@ -11,7 +11,7 @@ export const lessons = {
   intro:
     'One-to-one voice lessons online, for beginners and for singers who want to go deeper. Lessons draw on Carnatic training, contemporary and jazz vocals, and years of voice work with actors and students.',
   for: ['Complete beginners', 'Carnatic students', 'Actors & speakers', 'Singers returning to practice'],
-  where: 'Online over video call · Bengaluru in person on request',
+  where: 'All lessons are one-to-one · online over video call · Bengaluru in person on request',
 };
 
 export const steps = [
@@ -31,13 +31,19 @@ export const packages = [
 ];
 
 export const courses = [
-  { name: 'Carnatic foundations', length: '8 weeks · small group', note: 'Sruti, swaras, sarali and janta varisai, and your first songs.', price: '', book: '', pay: '' },
-  { name: 'Voice for the stage', length: '6 weeks · small group', note: 'Breath, resonance and projection for actors, speakers and teachers.', price: '', book: '', pay: '' },
-  { name: 'Lullabies from across India', length: '4 weeks · small group', note: 'Learn and sing lullabies in many languages, from the Songs of Sleep collection.', price: '', book: '', pay: '' },
+  { name: 'Carnatic foundations', length: '8 weeks · one-to-one', note: 'Sruti, swaras, sarali and janta varisai, and your first songs.', price: '', book: '', pay: '' },
+  { name: 'Voice for the stage', length: '6 weeks · one-to-one', note: 'Breath, resonance and projection for actors, speakers and teachers.', price: '', book: '', pay: '' },
+  { name: 'Lullabies from across India', length: '4 weeks · one-to-one', note: 'Learn and sing lullabies in many languages, from the Songs of Sleep collection.', price: '', book: '', pay: '' },
 ];
 
 export const faq = [
   ['What do I need?', 'A quiet room, headphones and a phone or laptop with a camera. A tanpura app helps; we will set one up in the first lesson.'],
   ['Can I reschedule?', 'Yes. Write ahead of time and we will find another slot.'],
-  ['Do you teach children?', 'Write with their age and experience and we will see what suits them.'],
+  ['Do you teach groups or children?', 'Write with their age and experience and we will see what suits them.'],
 ];
+
+// Reduced fares, shown like a transit fare table (regular / reduced). Edit freely.
+export const reduced = {
+  title: 'queer discount',
+  text: 'Queer and trans students pay a reduced rate on every lesson, package and course. Just tick the box when you book. No questions asked.',
+};

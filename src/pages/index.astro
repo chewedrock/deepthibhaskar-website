@@ -68,18 +68,18 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
             {about.map((p) => <p>{p}</p>)}
           </div>
           <figure class="venn reveal" aria-label="What Deepthi teaches: three overlapping circles, sing, listen and learn">
-            <svg viewBox="0 0 520 500" role="img">
+            <svg viewBox="0 0 600 540" role="img">
               <title>What Deepthi teaches: sing, listen and learn</title>
-              <path class="c c1" d="M262 72c58-4 108 40 112 100 4 62-42 114-104 116-60 3-112-42-114-102-3-60 46-111 106-114z" />
-              <path class="c c2" d="M186 206c58-6 110 38 114 98 5 62-40 114-102 118-60 4-112-40-116-100-3-60 44-111 104-116z" />
-              <path class="c c3" d="M334 206c60-4 110 42 112 102 2 62-44 112-106 114-60 2-110-44-112-104-2-60 46-109 106-112z" />
-              <text class="vt" x="262" y="118" text-anchor="middle">{practice.labels[0]}</text>
-              <text class="vt" x="140" y="300" text-anchor="middle">{practice.labels[1]}</text>
-              <text class="vt" x="388" y="300" text-anchor="middle">{practice.labels[2]}</text>
-              {practice.voice.map((t, i) => <text class="vh" x="262" y={146 + i * 21} text-anchor="middle">{t}</text>)}
-              {practice.body.map((t, i) => <text class="vh" x="150" y={340 + i * 21} text-anchor="middle">{t}</text>)}
-              {practice.story.map((t, i) => <text class="vh" x="380" y={340 + i * 21} text-anchor="middle">{t}</text>)}
-              <use href="#star" x="249" y="238" width="26" height="26" class="vstar" />
+              <circle class="c c1" cx="300" cy="180" r="138" />
+              <circle class="c c2" cx="208" cy="345" r="138" />
+              <circle class="c c3" cx="392" cy="345" r="138" />
+              <text class="vt" x="300" y="112" text-anchor="middle">{practice.labels[0]}</text>
+              {practice.voice.map((t, i) => <text class="vh" x="300" y={140 + i * 20} text-anchor="middle">{t}</text>)}
+              <text class="vt" x="176" y="392" text-anchor="middle">{practice.labels[1]}</text>
+              {practice.body.map((t, i) => <text class="vh" x="176" y={418 + i * 20} text-anchor="middle">{t}</text>)}
+              <text class="vt" x="424" y="392" text-anchor="middle">{practice.labels[2]}</text>
+              {practice.story.map((t, i) => <text class="vh" x="424" y={418 + i * 20} text-anchor="middle">{t}</text>)}
+              <use href="#star" x="287" y="275" width="26" height="26" class="vstar" />
             </svg>
           </figure>
         </div>
