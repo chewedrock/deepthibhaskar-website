@@ -2,7 +2,7 @@
 // /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { lessons, steps, packages, courses, faq, payNote, reduced } from '../data/lessons.js';
+import { lessons, steps, packages, courses, faq, payNote, reduced, availability } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
 const action = (p) => p.book || '#book';
 const label = () => 'Book →';
@@ -50,7 +50,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap fare-wrap" aria-labelledby="fare-h">
       <div class="fare-card reveal">
-        <div class="fare-tag"><span>Tarif</span><b>Ermäßigt</b><span>reduced</span></div>
+        <div class="fare-tag"><span>Fare</span><b>Reduced</b><span>✦</span></div>
         <div class="fare-body">
           <h2 id="fare-h" class="script">{reduced.title}</h2>
           <p>{reduced.text}</p>
@@ -81,8 +81,35 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     </section>
 
 
+    <section class="wrap" id="availability" aria-labelledby="av-h">
+      <div class="sec-head"><span class="num">(04)</span><h2 id="av-h" class="script">availability</h2><p class="aside">updated {availability.updated}</p></div>
+      <div class="av-top">
+        <p class="av-intro">Open slots in a usual week. Pick one and it goes into your booking request below.</p>
+        <div class="av-tz" role="group" aria-label="Show times in">
+          <button type="button" data-tz="ist" aria-pressed="false">India time (IST)</button>
+          <button type="button" data-tz="local" aria-pressed="true">Your time</button>
+        </div>
+      </div>
+      <div class="av-scroll">
+        <table class="av" id="av">
+          <thead><tr><th scope="col"><span class="sr">Time</span></th>{days.map((d) => <th scope="col">{d}</th>)}</tr></thead>
+          <tbody>
+            {availability.hours.map((h) => (
+              <tr>
+                <th scope="row" class="av-time" data-ist={h}>{h}</th>
+                {days.map((d) => (availability.open[d] || []).includes(h)
+                  ? <td><button type="button" class="slot" data-day={d} data-ist={h} aria-label={`${d} ${h} IST, open`}>open</button></td>
+                  : <td class="shut" aria-label={`${d} ${h}, not available`}>·</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="av-key"><span class="k-open">open</span><span class="k-shut">· not available</span><span class="av-picked" id="avPicked" aria-live="polite"></span></p>
+    </section>
+
     <section class="wrap" id="book" aria-labelledby="bk-h">
-      <div class="sec-head"><span class="num">(04)</span><h2 id="bk-h" class="script">book</h2><p class="aside">request a slot</p></div>
+      <div class="sec-head"><span class="num">(05)</span><h2 id="bk-h" class="script">book</h2><p class="aside">request a slot</p></div>
       <div class="book-grid">
         <form class="bform" id="bform">
           <label class="full"><span class="lab">Lesson or course</span>
@@ -98,6 +125,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
           <fieldset class="full"><legend class="lab">Preferred time</legend>
             <div class="checks">{['Morning', 'Afternoon', 'Evening'].map((t) => <label class="chk"><input type="checkbox" name="times" value={t} /><span>{t}</span></label>)}</div>
           </fieldset>
+          <label class="full"><span class="lab">Chosen slot (from availability)</span><input name="slot" id="bslot" placeholder="Pick an open slot above, or leave blank" /></label>
           <label class="full chk-line"><input type="checkbox" name="reduced" value="yes" /><span>I'd like the queer &amp; trans reduced fare</span></label>
           <label><span class="lab">Your time zone</span><input name="tz" id="btz" /></label>
           <label><span class="lab">Start from</span><input name="start" type="date" /></label>
@@ -113,7 +141,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     </section>
 
     <section class="wrap" aria-labelledby="faq-h">
-      <div class="sec-head"><span class="num">(05)</span><h2 id="faq-h" class="script">questions</h2></div>
+      <div class="sec-head"><span class="num">(06)</span><h2 id="faq-h" class="script">questions</h2></div>
       <div class="faq">
         {faq.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
       </div>
@@ -125,12 +153,42 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
     document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
+    // availability: convert IST slot times to the visitor's time zone, and pick a slot into the form
+    const userTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'UTC'; } })();
+    const dayIdx = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+    const toLocal = (day, hm) => {
+      const [h, m] = hm.split(':').map(Number);
+      const base = Date.UTC(2026, 0, 5 + dayIdx[day], h, m) - 330 * 60000; // Mon 5 Jan 2026, IST = UTC+5:30
+      const d = new Date(base);
+      const t = new Intl.DateTimeFormat('en-GB', { timeZone: userTz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+      const wd = new Intl.DateTimeFormat('en-GB', { timeZone: userTz, weekday: 'short' }).format(d);
+      return { t, wd };
+    };
+    const sameTz = toLocal('Mon', '12:00').t === '12:00';
+    const tzBtns = document.querySelectorAll('.av-tz button');
+    const render = (mode) => {
+      tzBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tz === mode)));
+      document.querySelectorAll('.av-time').forEach((th) => { th.textContent = mode === 'ist' ? th.dataset.ist : toLocal('Mon', th.dataset.ist).t; });
+      document.querySelectorAll('.slot').forEach((b) => { const l = toLocal(b.dataset.day, b.dataset.ist); b.title = mode === 'ist' ? `${b.dataset.day} ${b.dataset.ist} IST` : `${l.wd} ${l.t} your time`; });
+    };
+    tzBtns.forEach((b) => b.addEventListener('click', () => render(b.dataset.tz)));
+    if (sameTz) document.querySelector('.av-tz').hidden = true;
+    render(sameTz ? 'ist' : 'local');
+    document.querySelectorAll('.slot').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.slot[aria-pressed]').forEach((x) => x.removeAttribute('aria-pressed'));
+      b.setAttribute('aria-pressed', 'true');
+      const l = toLocal(b.dataset.day, b.dataset.ist);
+      const txt = `${b.dataset.day} ${b.dataset.ist} IST` + (sameTz ? '' : ` (${l.wd} ${l.t} your time)`);
+      document.getElementById('bslot').value = txt;
+      document.getElementById('avPicked').textContent = `Picked: ${txt}`;
+    }));
     try { document.getElementById('btz').value = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
     document.getElementById('bform').addEventListener('submit', (ev) => {
       ev.preventDefault();
       const f = new FormData(ev.target);
       const lines = [
         `Lesson: ${f.get('what')}`,
+        `Chosen slot: ${f.get('slot') || '-'}`,
         `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
         `Time zone: ${f.get('tz') || '-'}`,
@@ -216,6 +274,25 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .fare-also { font-size: var(--fs-small); color: var(--muted); }
   .chk-line { display: flex !important; gap: 10px; align-items: center; cursor: pointer; font-size: var(--fs-small); }
   .chk-line input { width: 18px; height: 18px; accent-color: var(--rose); }
+  .av-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .av-intro { max-width: 520px; }
+  .av-tz { display: flex; }
+  .av-tz[hidden] { display: none; }
+  .av-tz button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
+  .av-tz button + button { border-left: 0; }
+  .av-tz button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
+  .av-scroll { overflow-x: auto; }
+  .av { border-collapse: collapse; width: 100%; min-width: 560px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .08em; text-transform: uppercase; }
+  .av th { font-weight: 400; color: var(--muted); padding: 8px 4px; border-bottom: 1px solid var(--night-dk); text-align: center; }
+  .av th.av-time { text-align: left; color: var(--night-dk); border-bottom: 1px solid var(--line); width: 70px; padding-left: 0; }
+  .av td { border-bottom: 1px solid var(--line); padding: 4px; text-align: center; }
+  .av td.shut { color: rgba(26,35,80,.3); }
+  .slot { width: 100%; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 7px 0; background: rgba(255,255,255,.55); border: 1px solid rgba(26,35,80,.35); color: var(--night-dk); cursor: pointer; transition: background .2s, color .2s; }
+  .slot:hover { background: #fff; }
+  .slot[aria-pressed='true'] { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .av-key { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 12px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .k-open { border: 1px solid rgba(26,35,80,.35); background: rgba(255,255,255,.55); padding: 3px 8px; color: var(--night-dk); }
+  .av-picked { color: var(--rose); }
   .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
   @media (max-width: 960px) {
     .packs { grid-template-columns: 1fr 1fr; }

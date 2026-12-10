@@ -47,3 +47,20 @@ export const reduced = {
   title: 'queer discount',
   text: 'Queer and trans students pay a reduced rate on every lesson, package and course. Just tick the box when you book. No questions asked.',
 };
+
+// Weekly availability grid shown before booking. DRAFT hours: Deepthi to set her real ones.
+// Times are in India time (IST); visitors also see them converted to their own time zone.
+// List the start times (24h) that are open each day. Leave a day empty if closed.
+export const availability = {
+  updated: '10 Dec 2026',
+  hours: ['07:00', '08:00', '10:00', '11:00', '16:00', '17:00', '18:00', '19:00'],
+  open: {
+    Mon: ['07:00', '08:00', '17:00', '18:00'],
+    Tue: ['07:00', '08:00', '17:00', '18:00', '19:00'],
+    Wed: ['10:00', '11:00', '17:00'],
+    Thu: ['07:00', '08:00', '17:00', '18:00'],
+    Fri: ['10:00', '11:00', '16:00'],
+    Sat: ['10:00', '11:00', '16:00', '17:00'],
+    Sun: [],
+  },
+};
