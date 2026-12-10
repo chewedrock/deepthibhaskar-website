@@ -51,11 +51,12 @@ export const featured = [
 ];
 
 export const music = [
-  { title: 'Songs of Sleep', detail: 'Singer & curator', years: '2018 – present' },
+  { title: 'Songs of Sleep', detail: 'Singer & curator', years: '2018 – present', link: 'https://openthemagazine.com/feature/sing-me-to-sleep' },
   // From the web, Dec 2026: Bangalore International Centre listing (Feb 2025) and TheatreRoom on Medium (Apr 2024)
-  { title: 'Spiralling into Desire', detail: 'Sound · movement and video work, Bangalore International Centre', years: '2025' },
-  { title: 'Crossing Over', detail: 'Music, sound design & vocals · First Drop Theatre', years: '2024' },
-  { title: 'Strange Undertones', detail: 'Carnatic vocals & music consultant · Arts House, Melbourne', years: '2023' },
+  { title: 'Spiralling into Desire', detail: 'Sound · movement and video work, Bangalore International Centre', years: '2025', link: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
+  { title: 'Crossing Over', detail: 'Music, sound design & vocals · First Drop Theatre', years: '2024', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
+  { title: 'Bangalore Literature Festival', detail: 'Featured artist', years: '2023', link: 'https://bangaloreliteraturefestival.org/participant/deepthi-bhaskar/' },
+  { title: 'Strange Undertones', detail: 'Carnatic vocals & music consultant · Arts House, Melbourne', years: '2023', link: 'https://nnik.in/works/strange-undertones' },
   { title: 'Ceremony of Longing', detail: 'Vocal coach', years: '2022' },
   { title: 'Amma Makkalu Yellinda Bartaare', detail: 'Music design', years: '2021' },
   { title: 'Urban Folk Project', detail: 'Singer', years: '2018 – 2019' },
@@ -63,12 +64,12 @@ export const music = [
 ];
 
 export const theatre = [
-  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'perform' },
+  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'perform', link: 'https://starofmysore.com/the-must-watch-childrens-play-comes-to-mysuru/' },
   // From Pickle Factory's Holding Space season 5 page (Feb 2025)
-  { year: '2025', title: 'Shoot the Cameraman', company: 'AWA · As We Are (Luxembourg), Bangalore show', role: 'Guest performer', kind: 'perform' },
-  { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music & sound design', kind: 'music' },
+  { year: '2025', title: 'Shoot the Cameraman', company: 'AWA · As We Are (Luxembourg), Bangalore show', role: 'Guest performer', kind: 'perform', link: 'https://picklefactory.in/programmes/2024-2025/s5-holding-space/s5-as-we-are/' },
+  { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music & sound design', kind: 'music', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
   { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'perform' },
-  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'music' },
+  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'music', link: 'https://citizenmatters.in/theatre-review-remember-remember-by-tahatto-12-oct-17/' },
   { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager', kind: 'perform' },
   { year: '2017', title: 'I*', company: 'Visual Respiration', role: 'Performer', kind: 'perform' },
   { year: '2017', title: 'Katha Ghera Productions', company: 'Nepal', role: 'Performer', kind: 'perform' },
@@ -95,3 +96,14 @@ export const practice = {
 };
 
 export const marquee = ['Singer', 'Performer', 'Facilitator', 'Carnatic vocals', 'Playback theatre', 'Songs of Sleep', 'Voice teacher'];
+
+// Press and listings about her work (found online, Dec 2026). Shown as "elsewhere" before the contact section.
+export const press = [
+  { source: 'Open Magazine', title: 'Sing Me to Sleep: on Songs of Sleep', date: 'July 2021', url: 'https://openthemagazine.com/feature/sing-me-to-sleep' },
+  { source: 'TheatreRoom', title: 'Crossing Over: First Drop Theatre’s anthology on palliative care', date: 'April 2024', url: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
+  { source: 'Pickle Factory', title: 'AWA / As We Are: Shoot the Cameraman, Bangalore', date: 'February 2025', url: 'https://picklefactory.in/programmes/2024-2025/s5-holding-space/s5-as-we-are/' },
+  { source: 'Bangalore International Centre', title: 'Spiralling into Desire', date: 'February 2025', url: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
+  { source: 'Bangalore Literature Festival', title: 'Artist page', date: '2023', url: 'https://bangaloreliteraturefestival.org/participant/deepthi-bhaskar/' },
+  { source: 'Citizen Matters', title: 'Review: Remember Remember by Tahatto', date: 'October 2017', url: 'https://citizenmatters.in/theatre-review-remember-remember-by-tahatto-12-oct-17/' },
+  { source: 'Star of Mysore', title: 'The Day the Crayons Quit comes to Mysuru', date: 'October 2022', url: 'https://starofmysore.com/the-must-watch-childrens-play-comes-to-mysuru/' },
+];

@@ -1,18 +1,19 @@
 ---
 // deepthibhaskar.com — one scrolling page, styled after the Songs of Sleep poster
 // (art by Natalia Rebecca Isaac), inverted to daytime: a lilac sky with painted white and blue clouds,
-// poster-blue handwritten script (Meow Script) and gold stars. Scrolling fades from lilac to near white.
+// poster-blue handwritten script (Euphoria Script) and gold stars. Scrolling fades from lilac to near white.
 // Structure after lin-music.net (big hero type, a "now" list, featured block, about, footer),
 // with touches from the other references: hand-drawn stars and a "Venn of roles" and a
 // filterable works list (deepikaarwind.com), numbered sections and work cards
 // (alexanderschubert.net), a sliding band (nnik.in), and a tanpura-style drone for a vocalist.
 // All text lives in src/data/site.js.
-import { site, now, feature, featured, about, music, theatre, workshops, practice, marquee } from '../data/site.js';
+import { site, now, feature, featured, about, music, theatre, workshops, practice, marquee, press } from '../data/site.js';
 const nav = [
   ['Practice', '#practice'],
   ['Music', '#music'],
   ['Theatre', '#theatre'],
   ['Workshops', '#workshops'],
+  ['Press', '#press'],
   ['Contact', '#contact'],
 ];
 const year = new Date().getFullYear();
@@ -37,7 +38,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
     <link rel="preload" href="/fonts/script.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/nunito-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>
-      /* script font: Meow Script (SIL OFL). To try another, replace public/fonts/script.woff2 */
+      /* script font: Euphoria Script (SIL OFL). To try another, replace public/fonts/script.woff2 */
       @font-face { font-family: 'Script'; font-weight: 400; font-display: swap; src: url(/fonts/script.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 300; font-display: swap; src: url(/fonts/nunito-300-normal.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 300; font-style: italic; font-display: swap; src: url(/fonts/nunito-300-italic.woff2) format('woff2'); }
@@ -181,7 +182,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         </div>
         <ul class="list">
           {music.map((m, i) => (
-            <li class="reveal"><span class="l-num">{String(i + 1).padStart(2, '0')}</span><span class="l-title">{m.title}</span><span class="l-detail">{m.detail}</span><span class="l-year">{m.years}</span></li>
+            <li class="reveal"><span class="l-num">{String(i + 1).padStart(2, '0')}</span><span class="l-title">{m.link ? <a href={m.link} target="_blank" rel="noopener">{m.title} <span class="ext">↗</span></a> : m.title}</span><span class="l-detail">{m.detail}</span><span class="l-year">{m.years}</span></li>
           ))}
         </ul>
       </section>
@@ -199,7 +200,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         </div>
         <ul class="list theatre-list">
           {theatre.map((t) => (
-            <li data-kind={t.kind}><span class="l-num">{t.year}</span><span class="l-title">{t.title}<small>{t.company}</small></span><span class="l-detail">{t.role}</span><svg class="star hover-star"><use href="#star" /></svg></li>
+            <li data-kind={t.kind}><span class="l-num">{t.year}</span><span class="l-title">{t.link ? <a href={t.link} target="_blank" rel="noopener">{t.title} <span class="ext">↗</span></a> : t.title}<small>{t.company}</small></span><span class="l-detail">{t.role}</span><svg class="star hover-star"><use href="#star" /></svg></li>
           ))}
         </ul>
       </section>
@@ -220,6 +221,19 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <a class="btn" href="#contact">Enquire about a workshop</a>
         </div>
       </section>
+      <!-- PRESS -->
+      <section class="wrap press-sec" id="press" aria-labelledby="press-h">
+        <div class="sec-head">
+          <span class="num">06</span>
+          <h2 id="press-h" class="script">elsewhere</h2>
+          <p class="aside">press, listings &amp; programme notes</p>
+        </div>
+        <ul class="press-list">
+          {press.map((p) => (
+            <li class="reveal"><a href={p.url} target="_blank" rel="noopener"><span class="p-src">{p.source}</span><span class="p-title">{p.title}</span><span class="p-date">{p.date} ↗</span></a></li>
+          ))}
+        </ul>
+      </section>
     </main>
 
     <!-- CONTACT: dawn -->
@@ -227,7 +241,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <div class="cloud peach" style="left:-6%;top:30px;width:640px;opacity:.8" aria-hidden="true"></div>
       <div class="cloud lilac" style="left:62%;top:160px;width:520px;opacity:.55" aria-hidden="true"></div>
       <div class="contact-inner">
-        <p class="num">06</p>
+        <p class="num">07</p>
         <h2 id="contact-h" class="script">write to me</h2>
         <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         <form class="form" id="form">
@@ -484,6 +498,16 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .list li:hover .hover-star { opacity: 1; transform: none; }
       .l-num { font-size: .85em; color: var(--rose); font-style: italic; }
       .l-title { font-weight: 600; color: var(--night-dk); }
+      .l-title a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+      .l-title a:hover { background-size: 100% 1px; color: var(--rose); }
+      .ext { font-weight: 400; font-size: .8em; color: var(--rose); }
+      .press-sec { padding-top: clamp(40px, 6vw, 80px); }
+      .press-list { list-style: none; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 22px; }
+      .press-list a { display: grid; gap: 2px; height: 100%; padding: 18px 22px; text-decoration: none; background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.8); border-radius: 18px; box-shadow: 0 14px 30px -22px rgba(33,43,100,.6); transition: transform .25s, background .25s; }
+      .press-list a:hover { transform: translateY(-3px); background: rgba(255,255,255,.8); }
+      .p-src { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+      .p-title { font-size: 1.05em; font-weight: 600; color: var(--night-dk); line-height: 1.3; }
+      .p-date { font-size: 14px; font-style: italic; color: var(--muted); }
       .l-year { font-size: .85em; color: var(--muted); text-align: right; font-style: italic; }
       .filters { position: relative; z-index: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
       .filters button { background: rgba(255,255,255,.35); border: 1px solid rgba(47,85,164,.35); color: var(--night); border-radius: 999px; padding: 4px 16px; cursor: pointer; font-size: 15px; font-style: italic; }
@@ -541,6 +565,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         .list li, .theatre-list li { grid-template-columns: 1fr; gap: 2px; }
         .l-year { text-align: left; }
         .form { grid-template-columns: 1fr; }
+        .press-list { grid-template-columns: 1fr; }
       }
     </style>
   </body>
