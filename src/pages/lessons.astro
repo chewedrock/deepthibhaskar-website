@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 import { lessons, steps, packages, courses, faq, payNote, confirmNote, reduced, availability } from '../data/lessons.js';
-const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
+const enquire = () => '/contact';
 const action = (p) => p.book || '#book';
 const label = () => 'Book to see fee →';
 const options = [...packages.map((p) => [`${p.name} (${p.count}, ${p.length})`, p.price]), ...courses.map((c) => [`${c.name} (course)`, c.price])];
@@ -26,14 +26,14 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     </section>
 
     <section class="wrap" aria-labelledby="how-h">
-      <div class="sec-head"><span class="num">(01)</span><h2 id="how-h" class="script">how it works</h2></div>
+      <div class="sec-head"><h2 id="how-h" class="script">how it works</h2></div>
       <ol class="steps">
         {steps.map(([t, d], i) => <li class="reveal"><span class="st-n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><span>{d}</span></li>)}
       </ol>
     </section>
 
     <section class="wrap" id="packages" aria-labelledby="pk-h">
-      <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
+      <div class="sec-head"><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
       <div class="packs">
         {packages.map((p) => (
           <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
@@ -66,7 +66,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     </section>
 
     <section class="wrap" id="courses" aria-labelledby="co-h">
-      <div class="sec-head"><span class="num">(03)</span><h2 id="co-h" class="script">courses</h2><p class="aside">one-to-one</p></div>
+      <div class="sec-head"><h2 id="co-h" class="script">courses</h2><p class="aside">one-to-one</p></div>
       <ul class="course-list">
         {courses.map((c, i) => (
           <li class="reveal">
@@ -82,7 +82,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
 
     <section class="wrap" id="availability" aria-labelledby="av-h">
-      <div class="sec-head"><span class="num">(04)</span><h2 id="av-h" class="script">availability</h2><p class="aside" id="avStatus">next two weeks</p></div>
+      <div class="sec-head"><h2 id="av-h" class="script">availability</h2><p class="aside" id="avStatus">next two weeks</p></div>
       <div class="av-top">
         <p class="av-intro">Free times for the next two weeks, between 9 am and 9 pm India time. Pick one and it goes into your booking request below.</p>
         <div class="av-ctl">
@@ -103,7 +103,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     </section>
 
     <section class="wrap" id="book" aria-labelledby="bk-h">
-      <div class="sec-head"><span class="num">(05)</span><h2 id="bk-h" class="script">book</h2><p class="aside">request a slot</p></div>
+      <div class="sec-head"><h2 id="bk-h" class="script">book</h2><p class="aside">request a slot</p></div>
       <div class="book-grid">
         <form class="bform" id="bform">
           <label class="full"><span class="lab">Lesson or course</span>
@@ -136,27 +136,30 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
           <label><span class="lab">Your time zone</span><input name="tz" id="btz" /></label>
           <label><span class="lab">Start from</span><input name="start" type="date" /></label>
           <label class="full"><span class="lab">Anything to share? (experience, goals)</span><textarea name="note" rows="3"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
           <button type="submit" class="full">Send booking request →</button>
+          <p class="f-status full" role="status" aria-live="polite"></p>
         </form>
         <aside class="pay-note">
           <p class="lab">Payment</p>
-          <p>{payNote} <a href={enquire('Payment')}>{site.email}</a>.</p>
+          <p>{payNote}</p>
           <p class="lab">Confirmation</p>
           <p>{confirmNote}</p>
-          <p class="lab soft">Your request opens in your email app, ready to send.</p>
+          <p class="lab soft">Your details go only to Deepthi.</p>
         </aside>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="faq-h">
-      <div class="sec-head"><span class="num">(06)</span><h2 id="faq-h" class="script">questions</h2></div>
+      <div class="sec-head"><h2 id="faq-h" class="script">questions</h2></div>
       <div class="faq">
         {faq.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
       </div>
-      <p class="lh-end">Not sure where to start? <a class="mail" href={enquire('Where should I start?')}>Write to {site.email}</a></p>
+      <p class="lh-end">Not sure where to start? <a class="mail" href="/contact">Send Deepthi a message</a></p>
     </section>
   </main>
   <script>
+    import { send } from '../scripts/send.js';
     // pre-select the lesson when a "Book" button is used, and guess the visitor's time zone
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
@@ -243,18 +246,18 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     document.getElementById('bform').addEventListener('submit', (ev) => {
       ev.preventDefault();
       const f = new FormData(ev.target);
-      const lines = [
-        `Lesson: ${f.get('what')}`,
-        `Chosen slot: ${f.get('slot') || '-'}`,
-        `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
-        `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
-        `Location: ${detected || (region ? `${names[region]} (chosen)` : '-')}`,
-        `Time zone: ${f.get('tz') || '-'}`,
-        `Start from: ${f.get('start') || 'flexible'}`,
-        `Reduced rate: ${f.get('reduced') ? 'yes' : 'no'}`,
-        '', f.get('note') || '', '', `${f.get('name')}`, `${f.get('email')}`,
-      ];
-      location.href = `mailto:mail@deepthibhaskar.com?subject=${encodeURIComponent(`Lesson booking: ${f.get('what')}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      if (!ev.target.reportValidity()) return;
+      // sent from the server: the booking reaches Deepthi without her address appearing anywhere
+      send(ev.target, 'booking', {
+        Lesson: f.get('what'),
+        'Chosen slot': f.get('slot') || '-',
+        'Preferred days': f.getAll('days').join(', ') || 'any',
+        'Preferred time': f.getAll('times').join(', ') || 'any',
+        Location: detected || (region ? `${names[region]} (chosen)` : '-'),
+        'Time zone': f.get('tz') || '-',
+        'Start from': f.get('start') || 'flexible',
+        'Reduced rate': f.get('reduced') ? 'yes' : 'no',
+      }, f.get('note') || '');
     });
   </script>
 </Base>
@@ -276,7 +279,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .packs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
   .pack { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; }
   .pack + .pack { border-left: 1px solid var(--line); }
-  .pack.pick { background: rgba(255,255,255,.45); }
+  .pack.pick { background: var(--panel); }
   .pk-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
   .pk-name { font-family: var(--script); font-weight: 400; font-size: var(--fs-quote); line-height: 1.05; color: var(--pk, #1a2268); margin-top: 6px; }
   .pk-note { font-size: var(--fs-small); flex: 1; }
@@ -304,22 +307,23 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .bform label, .bform fieldset { display: grid; gap: 6px; border: 0; min-width: 0; }
   .lab { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .lab.soft { margin-top: 14px; }
-  .bform input:not([type=checkbox]), .bform select, .bform textarea { width: 100%; font: inherit; font-size: var(--fs-body); color: var(--ink); background: rgba(255,255,255,.4); border: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; border-radius: 0; }
+  .bform input:not([type=checkbox]), .bform select, .bform textarea { width: 100%; font: inherit; font-size: var(--fs-body); color: var(--ink); background: var(--panel); border: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; border-radius: 0; }
   .bform select { appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--night-dk) 50%), linear-gradient(-45deg, transparent 50%, var(--night-dk) 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-  .bform input:focus, .bform select:focus, .bform textarea:focus { outline: none; border-color: var(--night-dk); background-color: rgba(255,255,255,.7); }
+  .bform input:focus, .bform select:focus, .bform textarea:focus { outline: none; border-color: var(--night-dk); background-color: var(--panel-hi); }
   .checks { display: flex; flex-wrap: wrap; gap: 6px; }
   .chk { position: relative; cursor: pointer; }
   .chk input { position: absolute; opacity: 0; }
   .chk span { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 7px 12px; color: var(--night-dk); }
   .chk input:checked + span { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
   .chk input:focus-visible + span { outline: 2px solid var(--night); outline-offset: 2px; }
+  .bform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .bform button { justify-self: start; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .12em; text-transform: uppercase; background: var(--night-dk); color: var(--cream); border: 1px solid var(--night-dk); padding: 14px 22px; cursor: pointer; }
   .bform button:hover { background: var(--rose); border-color: var(--rose); }
-  .pay-note { border: 1px solid var(--line); padding: 22px; background: rgba(255,255,255,.35); display: grid; gap: 10px; }
+  .pay-note { border: 1px solid var(--line); padding: 22px; background: var(--panel); display: grid; gap: 10px; }
   .pay-note a { color: var(--night-dk); text-underline-offset: 4px; }
   .fare { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 400; color: var(--rose); margin-top: 2px; }
   .fare-wrap { padding-block: 10px 40px !important; }
-  .fare-card { display: grid; grid-template-columns: 160px 1fr; border: 1px solid var(--night-dk); background: rgba(255,255,255,.5); }
+  .fare-card { display: grid; grid-template-columns: 160px 1fr; border: 1px solid var(--night-dk); background: var(--panel); }
   .fare-tag { display: grid; align-content: center; justify-items: center; gap: 4px; background: var(--night-dk); color: var(--cream); padding: 20px 10px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
   .fare-tag b { font-size: 15px; font-weight: 700; color: #f1cf6e; letter-spacing: .08em; }
   .fare-body { padding: 22px 26px 24px; display: grid; gap: 12px; }
@@ -348,7 +352,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .price .pv { color: var(--muted); }
   .price:not(.shown) .pv { opacity: .5; }
   .price.shown .pv { color: inherit; }
-  .fee-box { display: grid; gap: 12px; border: 1px solid var(--night-dk); background: rgba(255,255,255,.5); padding: 16px 18px; }
+  .fee-box { display: grid; gap: 12px; border: 1px solid var(--night-dk); background: var(--panel); padding: 16px 18px; }
   .fee-main { display: flex; align-items: baseline; gap: 14px; }
   .fee-main b { font-size: var(--fs-lead); font-weight: 600; color: var(--night-dk); }
   .fee-main b.wait { font-size: var(--fs-small); font-weight: 400; color: var(--rose); }
@@ -358,7 +362,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .where-auto { border: 1px solid var(--night-dk); background: var(--night-dk); color: var(--cream); padding: 9px 14px; }
   .where-pick { display: inline-flex; align-items: center; flex-wrap: wrap; }
   .where-pick[hidden], .where-auto[hidden], .where-hint[hidden] { display: none; }
-  .where button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: rgba(255,255,255,.4); border: 1px solid var(--night-dk); color: var(--night-dk); padding: 9px 14px; cursor: pointer; }
+  .where button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: var(--panel); border: 1px solid var(--night-dk); color: var(--night-dk); padding: 9px 14px; cursor: pointer; }
   .where button + button { border-left: 0; }
   .where button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); }
   .where-hint { margin-left: 14px; color: var(--rose); }
@@ -368,11 +372,11 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .av th.av-time { text-align: left; color: var(--night-dk); border-bottom: 1px solid var(--line); width: 70px; padding-left: 0; }
   .av td { border-bottom: 1px solid var(--line); padding: 4px; text-align: center; }
   .av td.shut { color: rgba(26,35,80,.3); }
-  .slot { width: 100%; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 7px 0; background: rgba(255,255,255,.55); border: 1px solid rgba(26,35,80,.35); color: var(--night-dk); cursor: pointer; transition: background .2s, color .2s; }
-  .slot:hover { background: #fff; }
+  .slot { width: 100%; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 7px 0; background: var(--panel-hi); border: 1px solid rgba(26,35,80,.35); color: var(--night-dk); cursor: pointer; transition: background .2s, color .2s; }
+  .slot:hover { background: var(--panel-hi); }
   .slot[aria-pressed='true'] { background: var(--rose); color: #fff; border-color: var(--rose); }
   .av-key { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 12px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .k-open { border: 1px solid rgba(26,35,80,.35); background: rgba(255,255,255,.55); padding: 3px 8px; color: var(--night-dk); }
+  .k-open { border: 1px solid rgba(26,35,80,.35); background: var(--panel-hi); padding: 3px 8px; color: var(--night-dk); }
   .av-picked { color: var(--rose); }
   .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
   @media (max-width: 960px) {

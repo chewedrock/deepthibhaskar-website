@@ -8,9 +8,10 @@
 // (alexanderschubert.net) and a sliding band (nnik.in).
 // All text lives in src/data/site.js.
 import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { site, feature, featured, about, work, practice, press } from '../data/site.js';
 import { lessons, steps } from '../data/lessons.js';
-const nav = [['Lessons', '/lessons'], ['About', '#about'], ['Theatre & music', '#work'], ['Press', '#press'], ['Contact', '#contact']];
+const nav = [['About', '#about'], ['Lessons', '/lessons'], ['Theatre & music', '#work'], ['Press', '#press'], ['Contact', '/contact']];
 const year = new Date().getFullYear();
 const filters = [['all', 'All'], ['theatre', 'Theatre'], ['music', 'Music'], ['facilitate', 'Facilitating']];
 // painted clouds: [left %, top px, width px, colour mix]
@@ -18,7 +19,7 @@ const cloud = (l, t, w, k = 'pink', o = 1) => ({ l, t, w, k, o });
 const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far', .8), cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cloud(20, 470, 760, 'lilac'), cloud(70, 560, 480, 'pink'), cloud(-12, 700, 520, 'pink', .8)];
 ---
 
-<Base>
+<Base home>
     <main id="main">
       <!-- HERO: night sky -->
       <section class="hero stars" id="top">
@@ -43,7 +44,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="cloud pink" style="left:58%;top:60px;width:620px;opacity:.7" aria-hidden="true"></div>
         <div class="ws-inner">
           <div class="sec-head">
-            <span class="num">(01)</span>
             <h2 id="ls-h" class="script">{lessons.title}</h2>
             <p class="aside">online · one-to-one</p>
           </div>
@@ -61,7 +61,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="practice wrap" id="about" aria-labelledby="pr-h">
         <div class="cloud lilac" style="left:55%;top:40px;width:620px;opacity:.55" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(02)</span>
           <h2 id="pr-h" class="script">about</h2>
         </div>
         <div class="practice-grid">
@@ -107,7 +106,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="wrap" id="work" aria-labelledby="work-h">
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(03)</span>
           <h2 id="work-h" class="script">theatre &amp; music</h2>
           <p class="aside">since 2010</p>
         </div>
@@ -142,7 +140,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- PRESS -->
       <section class="wrap press-sec" id="press" aria-labelledby="press-h">
         <div class="sec-head">
-          <span class="num">(04)</span>
           <h2 id="press-h" class="script">elsewhere</h2>
           <p class="aside">press</p>
         </div>
@@ -160,17 +157,11 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <div class="cloud lilac" style="left:62%;top:160px;width:520px;opacity:.55" aria-hidden="true"></div>
       <div class="contact-inner split">
         <div class="c-left">
-        <p class="num">(05)</p>
         <h2 id="contact-h" class="script">write to me</h2>
-        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="c-line">For lessons, performances and collaborations. <a href="/contact">Open the contact page →</a></p>
         
         </div>
-        <form class="form" id="form">
-          <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Name" /></label>
-          <label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="Email address" /></label>
-          <label class="full"><span>Message</span><textarea name="message" rows="3" required placeholder="For lessons, performances and collaborations"></textarea></label>
-          <button type="submit">Send</button>
-        </form>
+        <ContactForm />
         <p class="tiny">© {year} {site.name} · {site.city}</p>
       </div>
     </footer>
@@ -183,13 +174,5 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         document.querySelectorAll('.theatre-list li').forEach((li) => { li.hidden = b.dataset.f !== 'all' && li.dataset.kind !== b.dataset.f; });
       }));
 
-      // contact form: opens the visitor's mail app with the message filled in
-      document.getElementById('form').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        const f = new FormData(ev.target);
-        const subject = `Website enquiry from ${f.get('name')}`;
-        const body = `${f.get('message')}\n\n${f.get('name')}\n${f.get('email')}`;
-        location.href = `mailto:mail@deepthibhaskar.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      });
     </script>
 </Base>

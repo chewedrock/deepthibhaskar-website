@@ -20,7 +20,7 @@ export const steps = [
   ['Confirm', 'Deepthi confirms every lesson herself by email, and sends the payment details.'],
 ];
 
-export const payNote = 'Online payment is coming soon. For now, to complete payment, write to';
+export const payNote = 'Online payment is coming soon. For now, Deepthi sends the payment details by email when she confirms your lesson.';
 // Shown beside the booking form and in the FAQ: a request or a payment never locks a slot on its own.
 export const confirmNote = 'Booking or paying does not lock a slot. Deepthi checks and confirms every lesson personally by email. If a time no longer works, she will suggest another.';
 

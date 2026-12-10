@@ -1,0 +1,21 @@
+---
+// Contact form. Messages are sent from the server (api/contact.js), so no email address is shown on the site.
+const { id = 'form', placeholder = 'For lessons, performances and collaborations' } = Astro.props;
+---
+<form class="form" id={id} novalidate>
+  <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Name" /></label>
+  <label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="Email address" /></label>
+  <label class="full"><span>Message</span><textarea name="message" rows="4" required placeholder={placeholder}></textarea></label>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <button type="submit">Send</button>
+  <p class="f-status full" role="status" aria-live="polite"></p>
+  <p class="f-note full">Your details go only to Deepthi and are used only to reply.</p>
+</form>
+<script>
+  import { send } from '../scripts/send.js';
+  document.querySelectorAll('form.form').forEach((form) => form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (!form.reportValidity()) return;
+    send(form, 'contact');
+  }));
+</script>

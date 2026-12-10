@@ -1,0 +1,35 @@
+---
+// /contact: a private contact form. Messages are sent from the server (api/contact.js); no address is shown.
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site.js';
+const cloud = (l, t, w, k, o = 1) => ({ l, t, w, k, o });
+const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 60, 560, 'pink'), cloud(-6, 360, 520, 'lilac', .8), cloud(60, 520, 600, 'peach', .7)];
+---
+
+<Base title={`Contact · ${site.name}`} description="Write to Deepthi Bhaskar about singing lessons, performances and collaborations." current="/contact">
+  <main id="main">
+    <section class="lesson-hero contact-page">
+      {clouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
+      <div class="lh-inner">
+        <p class="hm-inline">(lessons · performances · collaborations)</p>
+        <h1 class="script page-title">write to me</h1>
+        <p class="lh-intro">Send a message and Deepthi will reply by email. To book a lesson, the <a href="/lessons#book">booking form</a> has everything she needs.</p>
+        <ContactForm placeholder="Your message" />
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  .contact-page { min-height: 100vh; }
+  .contact-page .form { margin: 40px 0 0; max-width: 720px; }
+  .contact-page .lh-intro a { color: var(--night-dk); }
+  .lesson-hero { position: relative; overflow: hidden; padding: 150px var(--pad) 60px; }
+  .lh-inner { position: relative; z-index: 1; max-width: calc(1240px - 2 * var(--pad)); margin: 0 auto; border-top: 1px solid var(--line); padding-top: 14px; }
+  .hm-inline { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--night-dk); }
+  .page-title { font-size: var(--fs-hero); line-height: .95; margin: 18px 0 26px; }
+  .lh-intro { font-size: var(--fs-lead); max-width: 640px; line-height: 1.45; }
+  .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
+  @media (max-width: 640px) { .lesson-hero { padding-top: 110px; } .page-title { font-size: 19vw; } }
+</style>
