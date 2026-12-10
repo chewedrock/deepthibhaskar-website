@@ -38,13 +38,6 @@ export const feature = {
   linkLabel: 'Watch & listen',
 };
 
-// Photos beside the bio. Put files in public/media/ and set src, e.g. '/media/deepthi-portrait.jpg'.
-// Empty src shows a soft sky placeholder. Always credit the photographer.
-export const aboutPhotos = [
-  { src: '', alt: 'Deepthi Bhaskar, portrait', caption: 'Portrait', credit: '' },
-  { src: '', alt: 'Deepthi Bhaskar teaching a voice session', caption: 'In a voice session', credit: '' },
-];
-
 export const about = [
   // Facts from her CV, Open Magazine (2021), Pickle Factory (2025), BIC (2025) and TheatreRoom (2024).
   'Deepthi Bhaskar is a voice teacher, singer and performer based in Bengaluru. Her work moves between voice, body and story: Carnatic music, which she has studied and performed for over fifteen years; devised and physical theatre; and playback theatre, where an audience’s own stories are improvised back to them on the spot.',
