@@ -3,9 +3,9 @@
 import { site } from '../data/site.js';
 const { title = `${site.name} · ${site.roles}`, description = site.description, current = '' } = Astro.props;
 const nav = [
+  ['Lessons', '/lessons'],
   ['About', '/#about'],
   ['Theatre & music', '/#work'],
-  ['Lessons', '/lessons'],
   ['Press', '/#press'],
   ['Contact', '/#contact'],
 ];
@@ -394,6 +394,17 @@ const star = 'M12 1.8c.5 2.6 1.3 5.4 2.2 7.6 2.6-.2 5.3-.4 7.8-.3-2.1 1.6-4.3 3-
       .workshops .small { max-width: 760px; margin-bottom: 8px; }
       .soft { opacity: .8; }
       .workshops .btn { margin-top: 20px; }
+      .hero-cta { margin-top: 22px; opacity: 0; animation: fade 1s ease 1.8s forwards; }
+      a.btn.hero-cta, a.btn.btn-solid { background: var(--night-dk) !important; color: var(--cream) !important; border-color: var(--night-dk) !important; }
+      a.btn.hero-cta:hover, a.btn.btn-solid:hover { background: var(--rose) !important; border-color: var(--rose) !important; }
+      .lessons-home .ws-inner { max-width: calc(1240px - 2 * var(--pad)); }
+      .ls-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin: 34px 0 8px; max-width: 1000px; }
+      .ls-steps li { display: grid; align-content: start; gap: 4px; padding: 16px 22px 16px 0; font-size: var(--fs-small); }
+      .ls-steps li + li { border-left: 1px solid var(--line); padding-left: 22px; }
+      .ls-steps b { font-weight: 600; color: var(--night-dk); font-size: var(--fs-body); }
+      .ls-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+      .nav a[href='/lessons'] { border: 1px solid var(--night-dk); padding: 5px 10px; }
+      @media (max-width: 640px) { .ls-steps { grid-template-columns: 1fr; } .ls-steps li + li { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; } }
 
       /* CONTACT: dawn */
       .contact { position: relative; overflow: hidden; color: var(--ink); padding: clamp(90px, 11vw, 150px) var(--pad) 40px; text-align: center; }
@@ -519,7 +530,7 @@ const star = 'M12 1.8c.5 2.6 1.3 5.4 2.2 7.6 2.6-.2 5.3-.4 7.8-.3-2.1 1.6-4.3 3-
       .reveal.in { opacity: 1; }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .reveal, .hero-title, .hero-sub, .hero-gold, .hero-small { opacity: 1; animation: none; transition: none; clip-path: none; }
+        .reveal, .hero-title, .hero-sub, .hero-gold, .hero-small, .hero-cta { opacity: 1; animation: none; transition: none; clip-path: none; }
         .track, .stars::before, .now::before, #work::before, .nudge { animation: none; }
         .fig, .fig:hover { transition: none; transform: none; }
         .c { stroke-dashoffset: 0; transition: none; }

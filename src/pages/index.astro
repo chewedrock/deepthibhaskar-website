@@ -8,8 +8,9 @@
 // (alexanderschubert.net) and a sliding band (nnik.in).
 // All text lives in src/data/site.js.
 import Base from '../layouts/Base.astro';
-import { site, feature, featured, about, work, workshops, practice, press } from '../data/site.js';
-const nav = [['About', '#about'], ['Theatre & music', '#work'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
+import { site, feature, featured, about, work, practice, press } from '../data/site.js';
+import { lessons, steps } from '../data/lessons.js';
+const nav = [['Lessons', '/lessons'], ['About', '#about'], ['Theatre & music', '#work'], ['Press', '#press'], ['Contact', '#contact']];
 const year = new Date().getFullYear();
 const filters = [['all', 'All'], ['theatre', 'Theatre'], ['music', 'Music'], ['facilitate', 'Facilitating']];
 // painted clouds: [left %, top px, width px, colour mix]
@@ -28,19 +29,39 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <h1 class="script hero-title"><span class="h1a">sing,</span><span class="h1b">listen</span><span class="h1c">&amp; learn</span></h1>
           <div class="hero-side">
             <p class="hero-sub">Voice teacher, singer and performer.</p>
+            <a class="btn hero-cta" href="/lessons">Singing lessons online →</a>
           </div>
         </div>
         <ol class="hm hm-bl index" aria-label="Index">
           {nav.map(([label, href], i) => <li><a href={href}><span>{String(i + 1).padStart(2, '0')}</span> {label}</a></li>)}
         </ol>
-        <a class="scroll-cue" href="#now" aria-label="Scroll to Now">↓ scroll</a>
+        <a class="scroll-cue" href="#lessons" aria-label="Scroll to singing lessons">↓ scroll</a>
+      </section>
+
+      <!-- SINGING LESSONS: the focus -->
+      <section class="workshops lessons-home" id="lessons" aria-labelledby="ls-h">
+        <div class="cloud pink" style="left:58%;top:60px;width:620px;opacity:.7" aria-hidden="true"></div>
+        <div class="ws-inner">
+          <div class="sec-head">
+            <span class="num">(01)</span>
+            <h2 id="ls-h" class="script">{lessons.title}</h2>
+            <p class="aside">online · one-to-one</p>
+          </div>
+          <p class="ws-big reveal">{lessons.intro}</p>
+          <ul class="chips">{lessons.for.map((o) => <li class="reveal">{o}</li>)}</ul>
+          <ol class="ls-steps reveal">{steps.map(([t, d], i) => <li><span class="l-num">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><span>{d}</span></li>)}</ol>
+          <div class="ls-cta">
+            <a class="btn btn-solid" href="/lessons">See lessons &amp; book →</a>
+            <a class="btn" href="/lessons#availability">Check availability</a>
+          </div>
+        </div>
       </section>
 
       <!-- PRACTICE -->
       <section class="practice wrap" id="about" aria-labelledby="pr-h">
         <div class="cloud lilac" style="left:55%;top:40px;width:620px;opacity:.55" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(01)</span>
+          <span class="num">(02)</span>
           <h2 id="pr-h" class="script">about</h2>
         </div>
         <div class="practice-grid">
@@ -86,7 +107,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="wrap" id="work" aria-labelledby="work-h">
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(02)</span>
+          <span class="num">(03)</span>
           <h2 id="work-h" class="script">theatre &amp; music</h2>
           <p class="aside">since 2010</p>
         </div>
@@ -118,22 +139,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       </section>
 
 
-      <!-- WORKSHOPS: first light -->
-      <section class="workshops" id="workshops" aria-labelledby="ws-h">
-        <div class="cloud pink" style="left:60%;top:80px;width:600px;opacity:.7" aria-hidden="true"></div>
-        <div class="ws-inner">
-          <div class="sec-head">
-            <span class="num">(03)</span>
-            <h2 id="ws-h" class="script">workshops</h2>
-            
-          </div>
-          <p class="ws-big reveal">{workshops.intro}</p>
-          <ul class="chips">{workshops.offers.map((o) => <li class="reveal">{o}</li>)}</ul>
-          <p class="small reveal">{workshops.credentials}</p>
-          <p class="small soft reveal">Taught at {workshops.taught}</p>
-          <a class="btn" href="#contact">Enquire about a workshop →</a> <a class="btn" href="/lessons">Online singing lessons →</a>
-        </div>
-      </section>
       <!-- PRESS -->
       <section class="wrap press-sec" id="press" aria-labelledby="press-h">
         <div class="sec-head">
@@ -163,7 +168,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <form class="form" id="form">
           <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Name" /></label>
           <label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="Email address" /></label>
-          <label class="full"><span>Message</span><textarea name="message" rows="3" required placeholder="For performances, collaborations and workshops"></textarea></label>
+          <label class="full"><span>Message</span><textarea name="message" rows="3" required placeholder="For lessons, performances and collaborations"></textarea></label>
           <button type="submit">Send</button>
         </form>
         <p class="tiny">© {year} {site.name} · {site.city}</p>

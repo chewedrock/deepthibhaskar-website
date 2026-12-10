@@ -68,16 +68,6 @@ export const work = [
   { year: '2010 – 15', title: "Script People's Theatre", company: 'Playback theatre', role: 'Facilitator, performer', kind: 'facilitate' },
 ];
 
-export const workshops = {
-  intro:
-    'Deepthi leads sessions in voice, theatre, playback theatre and Theatre of the Oppressed for students, educators and communities.',
-  offers: ['Voice & Carnatic vocals', 'Theatre for schools', 'Playback theatre', 'Theatre of the Oppressed', 'Listening Hour'],
-  credentials:
-    'Certified playback theatre practitioner (Script People’s Theatre) · Theatre of the Oppressed facilitator · Listening Hour guide, trained by Jonathan Fox.',
-  taught:
-    'Azim Premji University · Freedom International School · Lawrence School · National Public School · Kumarans Public School · Geetanjali Harmonica Institute of Music',
-};
-
 // The three circles of her practice (drawn as a hand-made Venn diagram)
 export const practice = {
   // three circles of what she teaches (labels match the hero: sing, listen & learn)

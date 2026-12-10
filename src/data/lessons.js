@@ -15,7 +15,7 @@ export const lessons = {
 };
 
 export const steps = [
-  ['Choose', 'Pick a single lesson, a package or a course below.'],
+  ['Choose', 'Pick a single lesson, a package or a course.'],
   ['Book', 'Send your preferred days and times with the booking form.'],
   ['Confirm', 'Deepthi confirms every lesson herself by email, and sends the payment details.'],
 ];
