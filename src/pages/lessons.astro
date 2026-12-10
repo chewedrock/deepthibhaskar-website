@@ -34,6 +34,14 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap" id="packages" aria-labelledby="pk-h">
       <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
+      <div class="where" id="where" aria-live="polite">
+        <span class="where-q">Joining from</span>
+        <span class="where-auto" id="whereAuto">…</span>
+        <span class="where-pick" id="wherePick" hidden>
+          <button type="button" data-region="india" aria-pressed="false">India</button><button type="button" data-region="abroad" aria-pressed="false">Outside India</button>
+          <span class="where-hint">Choose one to see fees</span>
+        </span>
+      </div>
       <div class="packs">
         {packages.map((p) => (
           <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
@@ -149,13 +157,24 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
     document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
-    // fees: the visitor's region comes from their location (India or outside India); only that price is shown
+    // fees: the region (India or outside India) is set from the visitor's location and shown read-only.
+    // If the location can't be found, the visitor picks it. Only that region's price is shown.
     let detected = '', region = '';
     const showPrices = (r) => { region = r; document.querySelectorAll('.price').forEach((el) => { el.querySelector('.pv').textContent = el.dataset[r] || 'Fee on request'; el.classList.add('shown'); }); };
-    const tzGuess = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'india' : 'abroad'; } catch { return 'abroad'; } };
+    const names = { india: 'India', abroad: 'Outside India' };
+    const manual = () => {
+      document.getElementById('whereAuto').hidden = true; document.getElementById('wherePick').hidden = false;
+      document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-region]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelector('.where-hint').hidden = true; showPrices(b.dataset.region);
+      }));
+    };
     (async () => {
-      try { const r = await fetch('/api/where'); if (r.ok) { const j = await r.json(); detected = j.country || ''; if (j.region) return showPrices(j.region); } } catch {}
-      showPrices(tzGuess());
+      try {
+        const r = await fetch('/api/where'); const j = r.ok ? await r.json() : {};
+        if (!j.region) throw 0;
+        detected = j.country; document.getElementById('whereAuto').textContent = names[j.region]; showPrices(j.region);
+      } catch { manual(); }
     })();
 
     // availability: free / busy from Deepthi's calendar (via /api/availability), else her usual week
@@ -222,7 +241,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         `Chosen slot: ${f.get('slot') || '-'}`,
         `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
-        `Location: ${detected || (region === 'india' ? 'IN' : '-')}`,
+        `Location: ${detected || (region ? `${names[region]} (chosen)` : '-')}`,
         `Time zone: ${f.get('tz') || '-'}`,
         `Start from: ${f.get('start') || 'flexible'}`,
         `Reduced rate: ${f.get('reduced') ? 'yes' : 'no'}`,
@@ -322,6 +341,15 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .price .pv { color: var(--muted); }
   .price:not(.shown) .pv { opacity: .5; }
   .price.shown .pv { color: inherit; }
+  .where { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin-bottom: 22px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
+  .where-q { color: var(--muted); margin-right: 14px; }
+  .where-auto { border: 1px solid var(--night-dk); background: var(--night-dk); color: var(--cream); padding: 9px 14px; }
+  .where-pick { display: inline-flex; align-items: center; flex-wrap: wrap; }
+  .where-pick[hidden], .where-auto[hidden], .where-hint[hidden] { display: none; }
+  .where button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: rgba(255,255,255,.4); border: 1px solid var(--night-dk); color: var(--night-dk); padding: 9px 14px; cursor: pointer; }
+  .where button + button { border-left: 0; }
+  .where button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); }
+  .where-hint { margin-left: 14px; color: var(--rose); }
   .av-scroll { overflow-x: auto; }
   .av { border-collapse: collapse; width: 100%; min-width: 560px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .08em; text-transform: uppercase; }
   .av th { font-weight: 400; color: var(--muted); padding: 8px 4px; border-bottom: 1px solid var(--night-dk); text-align: center; }
