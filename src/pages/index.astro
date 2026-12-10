@@ -1,7 +1,7 @@
 ---
 // deepthibhaskar.com — one scrolling page, styled after the Songs of Sleep poster
 // (art by Natalia Rebecca Isaac): a night-blue sky with painted pink and lilac clouds,
-// gold monoline script and soft white italics. Scrolling moves from night to dawn.
+// gold handwritten script (Meow Script) and soft white italics. Scrolling moves from night to dawn.
 // Structure after lin-music.net (big hero type, a "now" list, featured block, about, footer),
 // with touches from the other references: hand-drawn stars and a "Venn of roles" and a
 // filterable works list (deepikaarwind.com), numbered sections and work cards
@@ -34,10 +34,11 @@ const heroClouds = [cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cl
     <meta property="og:description" content={site.description} />
     <meta name="theme-color" content="#2c58a0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/script.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/nunito-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline>
-      @font-face { font-family: 'Sacramento'; font-weight: 400; font-display: swap; src: url(/fonts/sacramento.woff2) format('woff2'); }
+      /* script font: Meow Script (SIL OFL). To try another, replace public/fonts/script.woff2 */
+      @font-face { font-family: 'Script'; font-weight: 400; font-display: swap; src: url(/fonts/script.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 300; font-display: swap; src: url(/fonts/nunito-300-normal.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 300; font-style: italic; font-display: swap; src: url(/fonts/nunito-300-italic.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 400; font-display: swap; src: url(/fonts/nunito-400-normal.woff2) format('woff2'); }
@@ -307,7 +308,7 @@ const heroClouds = [cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cl
         --gold: #f1cf6e;
         --cream: #fdf7ee;
         --ink: #1f3a6e;        /* deep blue text on dawn */
-        --script: 'Sacramento', 'Brush Script MT', cursive;
+        --script: 'Script', 'Brush Script MT', cursive;
         --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --pad: clamp(20px, 5vw, 72px);
       }
