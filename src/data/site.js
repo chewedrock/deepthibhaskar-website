@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'Deepthi Bhaskar',
-  roles: 'Singer · Performer · Facilitator',
+  roles: 'Voice teacher · Singer · Performer',
   email: 'mail@deepthibhaskar.com',
   city: 'Bangalore, India',
   description:
@@ -15,7 +15,7 @@ export const site = {
 export const hero = {
   // Set to a hi-res live performance photo (e.g. '/media/hero.jpg'). Empty = dusk gradient background.
   image: '',
-  line: 'Voice, body & story',
+  line: 'Sing, listen & learn',
   // a short handwritten note in the hero
   note: 'currently on stage in The Day the Crayons Quit',
 };
