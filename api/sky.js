@@ -1,7 +1,8 @@
 // GET /api/sky: the weather where the visitor is, so the site's sky can match it.
 // Location comes from Vercel's IP geolocation headers (city level). Weather comes from MET Norway's
 // free Locationforecast API (no key; it asks for an identifying User-Agent). Nothing is stored.
-// Returns { ok, sky: clear|cloudy|rain|snow|fog|storm, day: true|false|null, temp, city, lat }.
+// Returns { ok, sky: clear|cloudy|rain|snow|fog|storm, day, temp °C, cloud %, precip mm/h, wind m/s, city, lat, lon }.
+// lat/lon are rounded to 0.1° (about 10 km): enough to place the sun, no more.
 const UA = 'deepthibhaskar.com/1.0 (+https://deepthibhaskar.com)';
 
 export function skyFromSymbol(code = '') {
@@ -29,9 +30,14 @@ export default {
       const j = await r.json();
       const now = j.properties.timeseries[0].data;
       const code = now.next_1_hours?.summary?.symbol_code || now.next_6_hours?.summary?.symbol_code || '';
-      return json({ ok: true, ...skyFromSymbol(code), temp: Math.round(now.instant.details.air_temperature), city, lat: Math.round(lat) });
+      const d = now.instant.details;
+      return json({
+        ok: true, ...skyFromSymbol(code), city, lat: +lat.toFixed(1), lon: +lon.toFixed(1),
+        temp: Math.round(d.air_temperature), cloud: Math.round(d.cloud_area_fraction ?? 50),
+        precip: now.next_1_hours?.details?.precipitation_amount ?? null, wind: d.wind_speed ?? null,
+      });
     } catch {
-      return json({ ok: false, city, lat: Math.round(lat) }, 'private, no-store');
+      return json({ ok: false, city, lat: +lat.toFixed(1), lon: +lon.toFixed(1) }, 'private, no-store');
     }
   },
 };

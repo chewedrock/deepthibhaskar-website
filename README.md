@@ -33,4 +33,10 @@ The background follows the visitor's own weather, time of day and season. `/api/
 location from Vercel's IP headers and asks MET Norway's free Locationforecast API for the current weather
 (no key needed). The page then sets `data-sky` (clear, cloudy, rain, snow, fog, storm), `data-time`
 (dawn, day, golden, dusk, night, from the visitor's clock) and `data-season` (by month and hemisphere) on `<html>`.
-Preview any mix with e.g. `/?sky=snow&time=night&season=winter`.
+Preview any mix with e.g. `/?sky=snow&time=night&season=winter` (add `&moon=0.3` to force a moon phase).
+The sun's real position for the visitor's place sets dawn / golden hour / dusk / night; cloud cover, rain amount
+and wind come from the forecast. Weather refreshes every 15 minutes; the last sky is remembered for 3 hours.
+
+Performance: clouds are pre-painted images in `public/media/clouds/` (one set per light: day, rain, warm, dusk,
+night), so nothing is filtered live. Weather draws on two canvases (behind and in front of the page); things in
+front can land on the big headings. If a device drops frames, the page draws fewer particles on its own.
