@@ -4,7 +4,7 @@ import { site } from '../data/site.js';
 const { title = `${site.name} · ${site.roles}`, description = site.description, current = '' } = Astro.props;
 const nav = [
   ['About', '/#about'],
-  ['Music', '/#music'],
+  ['Music & performance', '/#music'],
   ['Theatre', '/#theatre'],
   ['Lessons', '/lessons'],
   ['Press', '/#press'],
@@ -256,10 +256,8 @@ const star = 'M12 1.8c.5 2.6 1.3 5.4 2.2 7.6 2.6-.2 5.3-.4 7.8-.3-2.1 1.6-4.3 3-
       .strip { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; padding-right: var(--pad); scrollbar-width: thin; scrollbar-color: rgba(26,35,80,.4) transparent; }
       .strip:focus-visible { outline-offset: 6px; }
       .fig { flex: none; scroll-snap-align: start; text-decoration: none; color: var(--ink); }
-      .fig-im { height: clamp(260px, 30vw, 380px); overflow: hidden; background: var(--lilac); }
-      .fig-wide .fig-im { width: clamp(340px, 36vw, 540px); }
-      .fig-tall .fig-im { width: clamp(200px, 19vw, 290px); }
-      .fig-mid .fig-im { width: clamp(280px, 28vw, 420px); }
+      .fig { width: clamp(270px, 30vw, 420px); }
+      .fig-im { width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: var(--lilac); }
       .fig-im img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s; filter: saturate(.92); }
       .fig:hover .fig-im img { transform: scale(1.035); filter: saturate(1.05); }
       .sky0 { background: linear-gradient(165deg, #8ea6e2, #c8c1ef 58%, #f1dce9); }

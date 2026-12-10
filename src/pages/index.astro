@@ -9,7 +9,7 @@
 // All text lives in src/data/site.js.
 import Base from '../layouts/Base.astro';
 import { site, now, feature, featured, about, music, theatre, workshops, practice, press } from '../data/site.js';
-const nav = [['About', '#about'], ['Music', '#music'], ['Theatre', '#theatre'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
+const nav = [['About', '#about'], ['Music & performance', '#music'], ['Theatre', '#theatre'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
 const year = new Date().getFullYear();
 const filters = [['all', 'All'], ['perform', 'Performing'], ['music', 'Music'], ['facilitate', 'Facilitating']];
 // painted clouds: [left %, top px, width px, colour mix]
@@ -106,13 +106,13 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
           <span class="num">(03)</span>
-          <h2 id="music-h" class="script">music</h2>
+          <h2 id="music-h" class="script">music &amp; performance</h2>
           <p class="aside">Carnatic · jazz · folk</p>
         </div>
         <div class="strip-wrap">
           <div class="strip" tabindex="0" aria-label="Selected work, scrolls sideways">
             {featured.map((c, i) => (
-              <a class={`fig fig-${c.shape || 'mid'} reveal`} href={c.link} target={c.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              <a class="fig reveal" href={c.link} target={c.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
                 <div class={`fig-im ${c.image ? '' : `sky sky${i % 2}`}`}>{c.image && <img src={c.image} alt="" loading="lazy" />}</div>
                 <p class="fig-cap"><span class="fig-n">{String(i + 1).padStart(2, '0')}</span><span class="fig-t">{c.title} <span class="fig-y">· {c.year}</span></span><span class="fig-k">{c.kind}</span></p>
               </a>
