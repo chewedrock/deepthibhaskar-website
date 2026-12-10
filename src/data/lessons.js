@@ -42,7 +42,7 @@ export const faq = [
   ['Do you teach groups or children?', 'Write with their age and experience and we will see what suits them.'],
 ];
 
-// Reduced fares, shown like a transit fare table (regular / reduced). Edit freely.
+// Reduced rates, shown like a transit fare table (regular / reduced). Edit freely.
 export const reduced = {
   title: 'queer discount',
   text: 'Queer and trans students pay a reduced rate on every lesson, package and course. Just tick the box when you book. No questions asked.',

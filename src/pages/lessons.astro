@@ -40,7 +40,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <p class="pk-meta"><span>{p.count}</span><span>{p.length}</span></p>
             <h3 class="pk-name">{p.name}</h3>
             <p class="pk-note">{p.note}</p>
-            <p class="pk-price">{p.price || 'Fee on request'}<span class="fare">reduced fare ✦</span></p>
+            <p class="pk-price">{p.price || 'Fee on request'}<span class="fare">reduced rate ✦</span></p>
             <a class="btn" href={action(p)} data-pick={p.name} target={p.book ? '_blank' : undefined} rel="noopener">{label()}</a>
             {p.featured && <span class="pk-flag">most chosen</span>}
           </article>
@@ -50,12 +50,12 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap fare-wrap" aria-labelledby="fare-h">
       <div class="fare-card reveal">
-        <div class="fare-tag"><span>Fare</span><b>Reduced</b><span>✦</span></div>
+        <div class="fare-tag"><span>Rate</span><b>Reduced</b><span>✦</span></div>
         <div class="fare-body">
           <h2 id="fare-h" class="script">{reduced.title}</h2>
           <p>{reduced.text}</p>
           <table class="fare-table">
-            <thead><tr><th>Fare</th><th>Who</th></tr></thead>
+            <thead><tr><th>Rate</th><th>Who</th></tr></thead>
             <tbody>
               <tr><td>Regular</td><td>Everyone</td></tr>
               <tr class="hl"><td>Reduced ✦</td><td>Queer &amp; trans students</td></tr>
@@ -126,7 +126,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <div class="checks">{['Morning', 'Afternoon', 'Evening'].map((t) => <label class="chk"><input type="checkbox" name="times" value={t} /><span>{t}</span></label>)}</div>
           </fieldset>
           <label class="full"><span class="lab">Chosen slot (from availability)</span><input name="slot" id="bslot" placeholder="Pick an open slot above, or leave blank" /></label>
-          <label class="full chk-line"><input type="checkbox" name="reduced" value="yes" /><span>I'd like the queer &amp; trans reduced fare</span></label>
+          <label class="full chk-line"><input type="checkbox" name="reduced" value="yes" /><span>I'd like the queer &amp; trans reduced rate</span></label>
           <label><span class="lab">Your time zone</span><input name="tz" id="btz" /></label>
           <label><span class="lab">Start from</span><input name="start" type="date" /></label>
           <label class="full"><span class="lab">Anything to share? (experience, goals)</span><textarea name="note" rows="3"></textarea></label>
@@ -193,7 +193,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
         `Time zone: ${f.get('tz') || '-'}`,
         `Start from: ${f.get('start') || 'flexible'}`,
-        `Reduced fare: ${f.get('reduced') ? 'yes' : 'no'}`,
+        `Reduced rate: ${f.get('reduced') ? 'yes' : 'no'}`,
         '', f.get('note') || '', '', `${f.get('name')}`, `${f.get('email')}`,
       ];
       location.href = `mailto:mail@deepthibhaskar.com?subject=${encodeURIComponent(`Lesson booking: ${f.get('what')}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
