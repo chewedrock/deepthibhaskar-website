@@ -2,7 +2,7 @@
 // /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { lessons, steps, packages, courses, faq, payNote, confirmNote, regions, reduced, availability } from '../data/lessons.js';
+import { lessons, steps, packages, courses, faq, payNote, confirmNote, reduced, availability } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
 const action = (p) => p.book || '#book';
 const label = () => 'Book →';
@@ -34,11 +34,6 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap" id="packages" aria-labelledby="pk-h">
       <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
-      <div class="where" role="group" aria-label="Where are you joining from?">
-        <span class="where-q">Joining from</span>
-        {regions.map(([k, l]) => <button type="button" data-region={k} aria-pressed="false">{l}</button>)}
-        <span class="where-hint" id="whereHint">Choose one to see fees</span>
-      </div>
       <div class="packs">
         {packages.map((p) => (
           <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
@@ -116,12 +111,6 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
               {options.map((o) => <option value={o}>{o}</option>)}
             </select>
           </label>
-          <label class="full"><span class="lab">Joining from</span>
-            <select name="from" id="bfrom" required>
-              <option value="">Choose…</option>
-              {regions.map(([k, l]) => <option value={k}>{l}</option>)}
-            </select>
-          </label>
           <label><span class="lab">Name</span><input name="name" required autocomplete="name" /></label>
           <label><span class="lab">Email</span><input name="email" type="email" required autocomplete="email" /></label>
           <fieldset class="full"><legend class="lab">Preferred days</legend>
@@ -160,25 +149,13 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
     document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
-    // where the visitor joins from: prices appear only after a choice, pre-selected from location
-    const regionBtns = document.querySelectorAll('[data-region]');
-    const fromSel = document.getElementById('bfrom');
-    let detected = '';
-    const setRegion = (r, save = true) => {
-      regionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === r)));
-      document.querySelectorAll('.price').forEach((el) => { el.querySelector('.pv').textContent = el.dataset[r] || 'Fee on request'; el.classList.add('shown'); });
-      document.getElementById('whereHint').hidden = true;
-      fromSel.value = r;
-      if (save) try { localStorage.setItem('region', r); } catch {}
-    };
-    regionBtns.forEach((b) => b.addEventListener('click', () => setRegion(b.dataset.region)));
-    fromSel.addEventListener('change', () => fromSel.value && setRegion(fromSel.value));
-    const tzGuess = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'india' : 'abroad'; } catch { return ''; } };
+    // fees: the visitor's region comes from their location (India or outside India); only that price is shown
+    let detected = '', region = '';
+    const showPrices = (r) => { region = r; document.querySelectorAll('.price').forEach((el) => { el.querySelector('.pv').textContent = el.dataset[r] || 'Fee on request'; el.classList.add('shown'); }); };
+    const tzGuess = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'india' : 'abroad'; } catch { return 'abroad'; } };
     (async () => {
-      let saved = ''; try { saved = localStorage.getItem('region') || ''; } catch {}
-      try { const r = await fetch('/api/where'); if (r.ok) { const j = await r.json(); detected = j.country || ''; if (!saved && j.region) return setRegion(j.region, false); } } catch {}
-      if (saved) return setRegion(saved, false);
-      const g = tzGuess(); if (g) setRegion(g, false);
+      try { const r = await fetch('/api/where'); if (r.ok) { const j = await r.json(); detected = j.country || ''; if (j.region) return showPrices(j.region); } } catch {}
+      showPrices(tzGuess());
     })();
 
     // availability: free / busy from Deepthi's calendar (via /api/availability), else her usual week
@@ -245,7 +222,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         `Chosen slot: ${f.get('slot') || '-'}`,
         `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
-        `Joining from: ${f.get('from') === 'india' ? 'India' : 'Outside India'}${detected ? ` (${detected})` : ''}`,
+        `Location: ${detected || (region === 'india' ? 'IN' : '-')}`,
         `Time zone: ${f.get('tz') || '-'}`,
         `Start from: ${f.get('start') || 'flexible'}`,
         `Reduced rate: ${f.get('reduced') ? 'yes' : 'no'}`,
@@ -342,13 +319,6 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .av-wk button + button { border-left: 0; }
   .av-wk button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
   .av-loading { text-align: left !important; color: var(--muted); padding: 20px 0 !important; }
-  .where { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin-bottom: 22px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
-  .where-q { color: var(--muted); margin-right: 14px; }
-  .where button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: rgba(255,255,255,.4); border: 1px solid var(--night-dk); color: var(--night-dk); padding: 9px 14px; cursor: pointer; }
-  .where button + button { border-left: 0; }
-  .where button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); }
-  .where-hint { margin-left: 14px; color: var(--rose); }
-  .where-hint .nudge { display: inline-block; }
   .price .pv { color: var(--muted); }
   .price:not(.shown) .pv { opacity: .5; }
   .price.shown .pv { color: inherit; }

@@ -24,9 +24,9 @@ export const payNote = 'Online payment is coming soon. For now, to complete paym
 // Shown beside the booking form and in the FAQ: a request or a payment never locks a slot on its own.
 export const confirmNote = 'Booking or paying does not lock a slot. Deepthi checks and confirms every lesson personally by email. If a time no longer works, she will suggest another.';
 
-// Where the student joins from. Prices appear only after a visitor picks one, and only that region's price is shown.
-// Booking emails include "Joining from" so Deepthi knows which fee applies.
-export const regions = [['india', 'India'], ['abroad', 'Outside India']];
+// Fees differ for students in India and outside India. The page picks the region from the visitor's
+// location (Vercel IP country via /api/where, else their time zone) and shows only that price.
+// Booking emails include "Location: <country code>" so Deepthi knows which fee applies.
 
 // price: { india, abroad }. An empty value shows "Fee on request", e.g. price: { india: '₹2,000', abroad: '€40' }
 export const packages = [
