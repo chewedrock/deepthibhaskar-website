@@ -1,0 +1,128 @@
+---
+// /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { lessons, steps, packages, courses, faq } from '../data/lessons.js';
+const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
+const action = (p) => p.book || p.pay || enquire(p.name);
+const label = (p) => (p.book ? 'Book a time →' : p.pay ? 'Pay & book →' : 'Enquire →');
+const cloud = (l, t, w, k, o = 1) => ({ l, t, w, k, o });
+const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), cloud(-6, 320, 520, 'lilac', .8)];
+---
+
+<Base title={`Singing lessons · ${site.name}`} description="Online singing lessons and courses with Deepthi Bhaskar: voice, Carnatic vocals and voice for the stage." current="/lessons">
+  <main id="main">
+    <section class="lesson-hero">
+      {clouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
+      <div class="lh-inner">
+        <p class="hm-inline">(online · one-to-one · groups)</p>
+        <h1 class="script page-title">{lessons.title}</h1>
+        <p class="lh-intro">{lessons.intro}</p>
+        <ul class="for">{lessons.for.map((f) => <li>{f}</li>)}</ul>
+        <p class="hm-inline soft">{lessons.where}</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="how-h">
+      <div class="sec-head"><span class="num">(01)</span><h2 id="how-h" class="script">how it works</h2></div>
+      <ol class="steps">
+        {steps.map(([t, d], i) => <li class="reveal"><span class="st-n">{String(i + 1).padStart(2, '0')}</span><b>{t}</b><span>{d}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="wrap" id="packages" aria-labelledby="pk-h">
+      <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
+      <div class="packs">
+        {packages.map((p) => (
+          <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
+            <p class="pk-meta"><span>{p.count}</span><span>{p.length}</span></p>
+            <h3 class="pk-name">{p.name}</h3>
+            <p class="pk-note">{p.note}</p>
+            <p class="pk-price">{p.price || 'Fee on request'}</p>
+            <a class="btn" href={action(p)} target={p.book || p.pay ? '_blank' : undefined} rel="noopener">{label(p)}</a>
+            {p.featured && <span class="pk-flag">most chosen</span>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap" id="courses" aria-labelledby="co-h">
+      <div class="sec-head"><span class="num">(03)</span><h2 id="co-h" class="script">courses</h2><p class="aside">small groups</p></div>
+      <ul class="course-list">
+        {courses.map((c, i) => (
+          <li class="reveal">
+            <span class="l-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="co-name">{c.name}<small>{c.note}</small></span>
+            <span class="co-len">{c.length}</span>
+            <span class="co-price">{c.price || 'Fee on request'}</span>
+            <a class="btn" href={action(c)} target={c.book || c.pay ? '_blank' : undefined} rel="noopener">{c.book || c.pay ? 'Join →' : 'Enquire →'}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="faq-h">
+      <div class="sec-head"><span class="num">(04)</span><h2 id="faq-h" class="script">questions</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+      <p class="lh-end">Not sure where to start? <a class="mail" href={enquire('Where should I start?')}>Write to {site.email}</a></p>
+    </section>
+  </main>
+</Base>
+
+<style is:global>
+  .lesson-hero { position: relative; overflow: hidden; padding: 150px var(--pad) 60px; }
+  .lh-inner { position: relative; z-index: 1; max-width: calc(1240px - 2 * var(--pad)); margin: 0 auto; border-top: 1px solid var(--line); padding-top: 14px; }
+  .hm-inline { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--night-dk); }
+  .hm-inline.soft { color: var(--muted); margin-top: 18px; }
+  .page-title { font-size: var(--fs-hero); line-height: .95; margin: 18px 0 26px; }
+  .lh-intro { font-size: var(--fs-lead); max-width: 640px; line-height: 1.45; }
+  .for { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .for li { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 6px 12px; color: var(--night-dk); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .steps li { display: grid; gap: 6px; padding: 18px 24px 18px 0; }
+  .steps li + li { border-left: 1px solid var(--line); padding-left: 24px; }
+  .st-n { font-family: var(--mono); font-size: var(--fs-meta); color: var(--rose); letter-spacing: .1em; }
+  .steps b { font-size: var(--fs-lead); font-weight: 600; color: var(--night-dk); }
+  .packs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); }
+  .pack { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; }
+  .pack + .pack { border-left: 1px solid var(--line); }
+  .pack.pick { background: rgba(255,255,255,.45); }
+  .pk-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .pk-name { font-family: var(--script); font-weight: 400; font-size: var(--fs-quote); line-height: 1.05; color: #1a2268; margin-top: 6px; }
+  .pk-note { font-size: var(--fs-small); flex: 1; }
+  .pk-price { font-size: var(--fs-lead); font-weight: 600; color: var(--night-dk); }
+  .pack .btn { align-self: start; }
+  .pk-flag { position: absolute; top: -11px; right: 16px; background: var(--rose); color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; }
+  .course-list { list-style: none; }
+  .course-list li { display: grid; grid-template-columns: 70px 2.2fr 1.2fr 1fr auto; gap: 20px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line); }
+  .course-list li:last-child { border-bottom: 1px solid var(--line); }
+  .co-name { font-size: var(--fs-lead); color: var(--night-dk); font-weight: 600; line-height: 1.3; }
+  .co-name small { display: block; font-size: var(--fs-small); font-weight: 400; font-style: italic; color: var(--muted); }
+  .co-len, .co-price { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
+  .co-price { color: var(--night-dk); }
+  .faq { border-top: 1px solid var(--line); max-width: 860px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq summary { cursor: pointer; font-size: var(--fs-lead); color: var(--night-dk); list-style: none; display: flex; justify-content: space-between; }
+  .faq summary::after { content: '+'; font-family: var(--mono); color: var(--rose); }
+  .faq details[open] summary::after { content: '–'; }
+  .faq details p { margin-top: 8px; max-width: 680px; }
+  .lh-end { margin-top: 48px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; display: grid; gap: 10px; }
+  .lh-end .mail { font-family: var(--sans); text-transform: none; letter-spacing: 0; justify-self: start; }
+  .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
+  @media (max-width: 960px) {
+    .packs { grid-template-columns: 1fr 1fr; }
+    .pack:nth-child(3) { border-left: 0; }
+    .pack:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .lesson-hero { padding-top: 110px; }
+    .page-title { font-size: 19vw; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+    .packs { grid-template-columns: 1fr; }
+    .pack + .pack { border-left: 0; border-top: 1px solid var(--line); }
+    .course-list li { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

@@ -1,0 +1,40 @@
+// Online singing lessons page (/lessons). DRAFT: packages, durations and fees are placeholders for Deepthi to confirm.
+//
+// Booking & payment: each package can carry two links.
+//   book: a scheduling link (e.g. Cal.com or Calendly event) where the student picks a time
+//   pay:  a payment link (e.g. Razorpay Payment Page, which takes UPI and Indian cards; or Stripe Payment Link for international students)
+// While both are empty, the button opens an email enquiry with the package name filled in.
+
+export const lessons = {
+  title: 'singing lessons',
+  intro:
+    'One-to-one voice lessons online, for beginners and for singers who want to go deeper. Lessons draw on Carnatic training, contemporary and jazz vocals, and years of voice work with actors and students.',
+  for: ['Complete beginners', 'Carnatic students', 'Actors & speakers', 'Singers returning to practice'],
+  where: 'Online over video call · Bengaluru in person on request',
+};
+
+export const steps = [
+  ['Choose', 'Pick a single lesson or a package below.'],
+  ['Book', 'Choose a time that suits you from the calendar.'],
+  ['Pay', 'Pay securely by UPI or card to confirm your slot.'],
+];
+
+// price: '' shows "Fee on request" until a fee is set, e.g. price: '₹2,000'
+export const packages = [
+  { name: 'First lesson', length: '30 min', count: '1 lesson', note: 'Meet, warm up together and talk about what you want from your voice.', price: '', book: '', pay: '' },
+  { name: 'Single lesson', length: '60 min', count: '1 lesson', note: 'A full lesson on breath, tone, pitch and repertoire of your choice.', price: '', book: '', pay: '' },
+  { name: 'Monthly practice', length: '60 min', count: '4 lessons', note: 'One lesson a week for a month, with practice notes and recordings between sessions.', price: '', book: '', pay: '', featured: true },
+  { name: 'Deep practice', length: '60 min', count: '8 lessons', note: 'Two months of weekly lessons for steady, lasting progress.', price: '', book: '', pay: '' },
+];
+
+export const courses = [
+  { name: 'Carnatic foundations', length: '8 weeks · small group', note: 'Sruti, swaras, sarali and janta varisai, and your first songs.', price: '', book: '', pay: '' },
+  { name: 'Voice for the stage', length: '6 weeks · small group', note: 'Breath, resonance and projection for actors, speakers and teachers.', price: '', book: '', pay: '' },
+  { name: 'Lullabies from across India', length: '4 weeks · small group', note: 'Learn and sing lullabies in many languages, from the Songs of Sleep collection.', price: '', book: '', pay: '' },
+];
+
+export const faq = [
+  ['What do I need?', 'A quiet room, headphones and a phone or laptop with a camera. A tanpura app helps; we will set one up in the first lesson.'],
+  ['Can I reschedule?', 'Yes. Write ahead of time and we will find another slot.'],
+  ['Do you teach children?', 'Write with their age and experience and we will see what suits them.'],
+];
