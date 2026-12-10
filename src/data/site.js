@@ -43,7 +43,7 @@ export const about = [
 
 // Featured work cards (image grid, like a releases grid)
 export const featured = [
-  { title: 'Songs of Sleep', kind: 'Lullaby concert · 3D binaural audio', year: '2020', image: '/media/songs-of-sleep.webp', link: 'https://nnik.in/works/songs-of-sleep' },
+  { title: 'Songs of Sleep', kind: 'Lullaby concert · 3D binaural audio', year: '2020', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nnik.in/works/songs-of-sleep' },
   { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
   { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#theatre' },
 ];
@@ -58,14 +58,14 @@ export const music = [
 ];
 
 export const theatre = [
-  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer' },
-  { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer' },
-  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician' },
-  { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager' },
-  { year: '2017', title: 'I*', company: 'Visual Respiration', role: 'Performer' },
-  { year: '2017', title: 'Katha Ghera Productions', company: 'Nepal', role: 'Performer' },
-  { year: '2011 – 18', title: 'The Actors Collective', company: 'Bangalore', role: 'Performer' },
-  { year: '2010 – 15', title: "Script People's Theatre", company: 'Playback theatre', role: 'Facilitator, performer' },
+  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'perform' },
+  { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'perform' },
+  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'music' },
+  { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager', kind: 'perform' },
+  { year: '2017', title: 'I*', company: 'Visual Respiration', role: 'Performer', kind: 'perform' },
+  { year: '2017', title: 'Katha Ghera Productions', company: 'Nepal', role: 'Performer', kind: 'perform' },
+  { year: '2011 – 18', title: 'The Actors Collective', company: 'Bangalore', role: 'Performer', kind: 'perform' },
+  { year: '2010 – 15', title: "Script People's Theatre", company: 'Playback theatre', role: 'Facilitator, performer', kind: 'facilitate' },
 ];
 
 export const workshops = {
@@ -77,3 +77,13 @@ export const workshops = {
   taught:
     'Azim Premji University · Freedom International School · Lawrence School · National Public School · Kumarans Public School · Geetanjali Harmonica Institute of Music',
 };
+
+// The three circles of her practice (drawn as a hand-made Venn diagram)
+export const practice = {
+  voice: ['Carnatic vocals', 'Jazz vocals', 'Songs of Sleep'],
+  body: ['Stage performance', 'Devised theatre', 'Theatre for young audiences'],
+  story: ['Playback theatre', 'Theatre of the Oppressed', 'Listening Hour'],
+  quote: 'creating dreamscapes from text, body and sound',
+};
+
+export const marquee = ['Singer', 'Performer', 'Facilitator', 'Carnatic vocals', 'Playback theatre', 'Songs of Sleep', 'Voice teacher'];
