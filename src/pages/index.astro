@@ -8,10 +8,10 @@
 // (alexanderschubert.net) and a sliding band (nnik.in).
 // All text lives in src/data/site.js.
 import Base from '../layouts/Base.astro';
-import { site, now, feature, featured, about, music, theatre, workshops, practice, press } from '../data/site.js';
-const nav = [['About', '#about'], ['Music & performance', '#music'], ['Theatre', '#theatre'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
+import { site, now, feature, featured, about, work, workshops, practice, press } from '../data/site.js';
+const nav = [['About', '#about'], ['Theatre & music', '#work'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
 const year = new Date().getFullYear();
-const filters = [['all', 'All'], ['perform', 'Performing'], ['music', 'Music'], ['facilitate', 'Facilitating']];
+const filters = [['all', 'All'], ['theatre', 'Theatre'], ['music', 'Music'], ['facilitate', 'Facilitating']];
 // painted clouds: [left %, top px, width px, colour mix]
 const cloud = (l, t, w, k = 'pink', o = 1) => ({ l, t, w, k, o });
 const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far', .8), cloud(-8, 40, 620, 'pink'), cloud(58, 120, 560, 'lilac'), cloud(20, 470, 760, 'lilac'), cloud(70, 560, 480, 'pink'), cloud(-12, 700, 520, 'pink', .8)];
@@ -101,16 +101,16 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         </div>
       </section>
 
-      <!-- MUSIC -->
-      <section class="wrap" id="music" aria-labelledby="music-h">
+      <!-- THEATRE & MUSIC -->
+      <section class="wrap" id="work" aria-labelledby="work-h">
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
           <span class="num">(03)</span>
-          <h2 id="music-h" class="script">music &amp; performance</h2>
-          <p class="aside">Carnatic · jazz · folk</p>
+          <h2 id="work-h" class="script">theatre &amp; music</h2>
+          <p class="aside">since 2010</p>
         </div>
-        <div class="strip-wrap">
-          <div class="strip" tabindex="0" aria-label="Selected work, scrolls sideways">
+        <div class="strip-wrap" id="stripWrap">
+          <div class="strip" id="strip" tabindex="0" aria-label="Selected work, scrolls sideways">
             {featured.map((c, i) => (
               <a class="fig reveal" href={c.link} target={c.link.startsWith('http') ? '_blank' : undefined} rel="noopener">
                 <div class={`fig-im ${c.image ? '' : `sky sky${i % 2}`}`}>{c.image && <img src={c.image} alt="" loading="lazy" />}</div>
@@ -118,39 +118,31 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
               </a>
             ))}
           </div>
-          <p class="strip-hint" aria-hidden="true"><span>{String(featured.length).padStart(2, '0')} works</span><span>scroll →</span></p>
+          <div class="strip-ctl">
+            <span class="strip-count"><b id="stripNow">01</b> / {String(featured.length).padStart(2, '0')}</span>
+            <span class="strip-prog" aria-hidden="true"><i id="stripBar"></i></span>
+            <span class="strip-say" aria-hidden="true"><span class="say-mouse">drag or click</span><span class="say-touch">swipe</span> <span class="nudge">→</span></span>
+            <button class="strip-btn" id="stripPrev" type="button" aria-label="Previous work" disabled>←</button>
+            <button class="strip-btn" id="stripNext" type="button" aria-label="Next work">→</button>
+          </div>
         </div>
-        <ul class="list">
-          {music.map((m, i) => (
-            <li class="reveal"><span class="l-num">{String(i + 1).padStart(2, '0')}</span><span class="l-title">{m.link ? <a href={m.link} target="_blank" rel="noopener">{m.title} <span class="ext">↗</span></a> : m.title}</span><span class="l-detail">{m.detail}</span><span class="l-year">{m.years}</span></li>
+        <div class="filters" role="group" aria-label="Filter the list">
+          {filters.map(([k, label], i) => <button data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <ul class="list theatre-list">
+          {work.map((t) => (
+            <li data-kind={t.kind}><span class="l-num">{t.year}</span><span class="l-title">{t.link ? <a href={t.link} target="_blank" rel="noopener">{t.title} <span class="ext">↗</span></a> : t.title}{t.company && <small>{t.company}</small>}</span><span class="l-detail">{t.role}</span><svg class="star hover-star"><use href="#star" /></svg></li>
           ))}
         </ul>
       </section>
 
-      <!-- THEATRE -->
-      <section class="wrap" id="theatre" aria-labelledby="theatre-h">
-        <div class="cloud pink" style="left:-10%;top:10px;width:560px;opacity:.5" aria-hidden="true"></div>
-        <div class="sec-head">
-          <span class="num">(04)</span>
-          <h2 id="theatre-h" class="script">theatre</h2>
-          <p class="aside">since 2010</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter theatre work">
-          {filters.map(([k, label], i) => <button data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
-        </div>
-        <ul class="list theatre-list">
-          {theatre.map((t) => (
-            <li data-kind={t.kind}><span class="l-num">{t.year}</span><span class="l-title">{t.link ? <a href={t.link} target="_blank" rel="noopener">{t.title} <span class="ext">↗</span></a> : t.title}<small>{t.company}</small></span><span class="l-detail">{t.role}</span><svg class="star hover-star"><use href="#star" /></svg></li>
-          ))}
-        </ul>
-      </section>
 
       <!-- WORKSHOPS: first light -->
       <section class="workshops" id="workshops" aria-labelledby="ws-h">
         <div class="cloud pink" style="left:60%;top:80px;width:600px;opacity:.7" aria-hidden="true"></div>
         <div class="ws-inner">
           <div class="sec-head">
-            <span class="num">(05)</span>
+            <span class="num">(04)</span>
             <h2 id="ws-h" class="script">workshops</h2>
             
           </div>
@@ -164,7 +156,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- PRESS -->
       <section class="wrap press-sec" id="press" aria-labelledby="press-h">
         <div class="sec-head">
-          <span class="num">(06)</span>
+          <span class="num">(05)</span>
           <h2 id="press-h" class="script">elsewhere</h2>
           <p class="aside">press</p>
         </div>
@@ -182,7 +174,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <div class="cloud lilac" style="left:62%;top:160px;width:520px;opacity:.55" aria-hidden="true"></div>
       <div class="contact-inner split">
         <div class="c-left">
-        <p class="num">(07)</p>
+        <p class="num">(06)</p>
         <h2 id="contact-h" class="script">write to me</h2>
         <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         
@@ -198,7 +190,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
     </footer>
 
     <script>
-      // theatre filter
+      // theatre & music filter
       const fbtns = document.querySelectorAll('.filters button');
       fbtns.forEach((b) => b.addEventListener('click', () => {
         fbtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

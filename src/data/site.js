@@ -51,32 +51,28 @@ export const featured = [
   { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
   { title: 'Songs of Sleep', kind: 'Lullaby concert · singer & curator', year: '2020', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nnik.in/works/songs-of-sleep' },
   { title: 'Crossing Over', kind: 'Music & sound design · First Drop Theatre', year: '2024', image: '', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
-  { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#theatre' },
+  { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#work' },
 ];
 
-export const music = [
-  // From the web, Dec 2026: Bangalore International Centre listing (Feb 2025) and TheatreRoom on Medium (Apr 2024)
-  { title: 'Spiralling into Desire', detail: 'Sound · movement and video work, Bangalore International Centre', years: '2025', link: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
-  { title: 'Crossing Over', detail: 'Music, sound design & vocals · First Drop Theatre', years: '2024', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
-  { title: 'Bangalore Literature Festival', detail: 'Featured artist', years: '2023', link: 'https://bangaloreliteraturefestival.org/participant/deepthi-bhaskar/' },
-  { title: 'Strange Undertones', detail: 'Carnatic vocals & music consultant · Arts House, Melbourne', years: '2023', link: 'https://nnik.in/works/strange-undertones' },
-  { title: 'Ceremony of Longing', detail: 'Vocal coach', years: '2022' },
-  { title: 'Amma Makkalu Yellinda Bartaare', detail: 'Music design', years: '2021' },
-  { title: 'Urban Folk Project', detail: 'Singer', years: '2018 – 2019' },
-  { title: 'The Incredible Mullah Nasruddin', detail: 'Sound design · Aha Productions', years: '2014 – 2016' },
-];
-
-export const theatre = [
-  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'perform', link: 'https://starofmysore.com/the-must-watch-childrens-play-comes-to-mysuru/' },
-  // From Pickle Factory's Holding Space season 5 page (Feb 2025)
-  { year: '2025', title: 'Shoot the Cameraman', company: 'AWA · As We Are (Luxembourg), Bangalore show', role: 'Guest performer', kind: 'perform', link: 'https://picklefactory.in/programmes/2024-2025/s5-holding-space/s5-as-we-are/' },
-  { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music & sound design', kind: 'music', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
-  { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'perform' },
-  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'music', link: 'https://citizenmatters.in/theatre-review-remember-remember-by-tahatto-12-oct-17/' },
-  { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager', kind: 'perform' },
-  { year: '2017', title: 'I*', company: 'Visual Respiration', role: 'Performer', kind: 'perform' },
-  { year: '2017', title: 'Katha Ghera Productions', company: 'Nepal', role: 'Performer', kind: 'perform' },
-  { year: '2011 – 18', title: 'The Actors Collective', company: 'Bangalore', role: 'Performer', kind: 'perform' },
+// Theatre & music, one list, newest first. kind sets the filter: 'theatre' | 'music' | 'facilitate'.
+// Sources (Dec 2026): Bangalore International Centre listing, TheatreRoom on Medium, Pickle Factory, Star of Mysore, Citizen Matters, BLF.
+export const work = [
+  { year: 'Now', title: 'The Day the Crayons Quit', company: 'Jugaad Co.', role: 'Performer', kind: 'theatre', link: 'https://starofmysore.com/the-must-watch-childrens-play-comes-to-mysuru/' },
+  { year: '2025', title: 'Shoot the Cameraman', company: 'AWA · As We Are (Luxembourg), Bangalore show', role: 'Guest performer', kind: 'theatre', link: 'https://picklefactory.in/programmes/2024-2025/s5-holding-space/s5-as-we-are/' },
+  { year: '2025', title: 'Spiralling into Desire', company: 'Bangalore International Centre', role: 'Sound · movement and video work', kind: 'music', link: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
+  { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music, sound design & vocals', kind: 'music', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
+  { year: '2023', title: 'Bangalore Literature Festival', company: 'Bengaluru', role: 'Featured artist', kind: 'music', link: 'https://bangaloreliteraturefestival.org/participant/deepthi-bhaskar/' },
+  { year: '2023', title: 'Strange Undertones', company: 'Arts House, Melbourne', role: 'Carnatic vocals & music consultant', kind: 'music', link: 'https://nnik.in/works/strange-undertones' },
+  { year: '2022', title: 'Ceremony of Longing', company: '', role: 'Vocal coach', kind: 'music' },
+  { year: '2021', title: 'Amma Makkalu Yellinda Bartaare', company: '', role: 'Music design', kind: 'music' },
+  { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'theatre' },
+  { year: '2018 – 19', title: 'Remember Remember', company: 'Tahatto', role: 'Performer, musician', kind: 'theatre', link: 'https://citizenmatters.in/theatre-review-remember-remember-by-tahatto-12-oct-17/' },
+  { year: '2018 – 19', title: 'Urban Folk Project', company: '', role: 'Singer', kind: 'music' },
+  { year: '2017 – 19', title: 'Katharsis Productions', company: 'Bangalore', role: 'Performer, production manager', kind: 'theatre' },
+  { year: '2017', title: 'I*', company: 'Visual Respiration', role: 'Performer', kind: 'theatre' },
+  { year: '2017', title: 'Katha Ghera Productions', company: 'Nepal', role: 'Performer', kind: 'theatre' },
+  { year: '2014 – 16', title: 'The Incredible Mullah Nasruddin', company: 'Aha Productions', role: 'Sound design', kind: 'music' },
+  { year: '2011 – 18', title: 'The Actors Collective', company: 'Bangalore', role: 'Performer', kind: 'theatre' },
   { year: '2010 – 15', title: "Script People's Theatre", company: 'Playback theatre', role: 'Facilitator, performer', kind: 'facilitate' },
 ];
 
