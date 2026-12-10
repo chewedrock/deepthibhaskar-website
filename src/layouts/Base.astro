@@ -3,6 +3,7 @@
 import { site } from '../data/site.js';
 const { title = `${site.name} · ${site.roles}`, description = site.description, current = '' } = Astro.props;
 const nav = [
+  ['About', '/#about'],
   ['Music', '/#music'],
   ['Theatre', '/#theatre'],
   ['Lessons', '/lessons'],
