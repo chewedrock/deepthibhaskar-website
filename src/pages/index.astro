@@ -7,7 +7,7 @@
 // filterable works list (deepikaarwind.com), numbered sections and work cards
 // (alexanderschubert.net), a sliding band (nnik.in), and a tanpura-style drone for a vocalist.
 // All text lives in src/data/site.js.
-import { site, now, feature, featured, about, music, theatre, workshops, practice, marquee, press } from '../data/site.js';
+import { site, now, feature, featured, about, music, theatre, workshops, practice, press } from '../data/site.js';
 const nav = [
   ['Practice', '#practice'],
   ['Music', '#music'],
@@ -62,7 +62,6 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
     </svg>
     <svg class="chalk" aria-hidden="true"><rect width="100%" height="100%" filter="url(#chalk)" /></svg>
     <a class="skip" href="#main">Skip to content</a>
-    <p class="ribbon" aria-hidden="true">Deepthi Bhaskar — voice / body / story — Bengaluru — {year}</p>
 
     <header class="bar" id="bar">
       <a class="mark" href="#top" aria-label={`${site.name}, back to top`}>Deepthi Bhaskar</a>
@@ -79,14 +78,12 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- HERO: night sky -->
       <section class="hero stars" id="top">
         {heroClouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
-        <p class="hm hm-tl">(singer / performer / facilitator)</p>
         <p class="hm hm-tr">Bengaluru, IN<br />12.97° N · 77.59° E</p>
         <div class="hero-inner">
           <p class="sr">{site.name}</p>
           <h1 class="script hero-title"><span class="h1a">voice,</span><span class="h1b">body</span><span class="h1c">&amp; story</span></h1>
           <div class="hero-side">
-            <p class="hero-sub">Songs, stage and stories with <b style="white-space:nowrap">Deepthi Bhaskar</b>.</p>
-            <p class="hero-gold">Carnatic vocals / Playback theatre / Workshops</p>
+            <p class="hero-sub">Singer, performer and facilitator.</p>
             <button class="drone" id="drone" aria-pressed="false">
               <span class="drone-dot" aria-hidden="true"></span>
               <span>play a drone · Sa &amp; Pa</span>
@@ -99,20 +96,13 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <a class="scroll-cue" href="#now" aria-label="Scroll to Now">↓ scroll</a>
       </section>
 
-      <!-- MARQUEE -->
-      <div class="marquee" aria-hidden="true">
-        <div class="track">
-          {[0, 1].map(() => <span class="run">{marquee.map((m) => <><b>{m.toLowerCase()}</b><svg class="star"><use href="#star" /></svg></>)}</span>)}
-        </div>
-      </div>
-
       <!-- NOW -->
       <section class="now wrap" id="now" aria-labelledby="now-h">
         <div class="cloud pink" style="left:70%;top:-40px;width:520px;opacity:.6" aria-hidden="true"></div>
         <div class="sec-head">
           <span class="num">(01)</span>
           <h2 id="now-h" class="script">now</h2>
-          <p class="aside">what she's up to these days</p>
+          <p class="aside">current work</p>
         </div>
         <ul class="rows">
           {now.map((r) => (
@@ -163,7 +153,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <figcaption>Fig. 1 — Songs of Sleep, poster, 2020. Art: Natalia Rebecca Isaac</figcaption>
         </figure>
         <div class="feature-text reveal">
-          <p class="aside">a favourite / 2018 →</p>
+          <p class="aside">since 2018</p>
           <h2 id="feat-h" class="script">{feature.title.toLowerCase()}</h2>
           <p>{feature.text}</p>
           <a class="btn" href={feature.link} target="_blank" rel="noopener">{feature.linkLabel} →</a>
@@ -177,7 +167,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="sec-head">
           <span class="num">(03)</span>
           <h2 id="music-h" class="script">music</h2>
-          <p class="aside">Carnatic roots, jazz &amp; folk branches</p>
+          <p class="aside">Carnatic · jazz · folk</p>
         </div>
         <div class="cards">
           {featured.map((c, i) => (
@@ -203,7 +193,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="sec-head">
           <span class="num">(04)</span>
           <h2 id="theatre-h" class="script">theatre</h2>
-          <p class="aside">on stage since 2010</p>
+          <p class="aside">since 2010</p>
         </div>
         <div class="filters" role="group" aria-label="Filter theatre work">
           {filters.map(([k, label], i) => <button data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
@@ -222,7 +212,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <div class="sec-head">
             <span class="num">(05)</span>
             <h2 id="ws-h" class="script">workshops</h2>
-            <p class="aside">come sing, play &amp; listen</p>
+            
           </div>
           <p class="ws-big reveal">{workshops.intro}</p>
           <ul class="chips">{workshops.offers.map((o) => <li class="reveal">{o}</li>)}</ul>
@@ -236,7 +226,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="sec-head">
           <span class="num">(06)</span>
           <h2 id="press-h" class="script">elsewhere</h2>
-          <p class="aside">press, listings &amp; programme notes</p>
+          <p class="aside">press</p>
         </div>
         <ul class="press-list">
           {press.map((p) => (
@@ -255,7 +245,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <p class="num">(07)</p>
         <h2 id="contact-h" class="script">write to me</h2>
         <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
-        <p class="c-note">For performances, collaborations, workshops and lullabies.</p>
+        
         </div>
         <form class="form" id="form">
           <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Name" /></label>
@@ -344,7 +334,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         --muted: #4f5596;
         --ink: #1a2350;        /* body text */
         --violet: #6a4fb0;
-        --sheen: linear-gradient(100deg, #1d3a92 0%, #2f55b4 35%, #5b4fb4 68%, #a44d86 100%);
+        --sheen: linear-gradient(100deg, #141a5c 0%, #1e2a78 45%, #3a2470 100%); /* midnight ink to deep violet: high contrast on lilac */
         --script: 'Script', 'Brush Script MT', cursive;
         --sans: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --pad: clamp(20px, 5vw, 72px);
@@ -365,7 +355,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .chalk { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; opacity: .14; mix-blend-mode: soft-light; }
       .star { width: .8em; height: .8em; fill: currentColor; flex: none; vertical-align: -.05em; }
       .script { font-family: var(--script); font-weight: 400; color: var(--night); line-height: 1.1; letter-spacing: .01em; padding: 0 .08em .06em 0; }
-      .script, .pull, .run b { background: var(--sheen); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 4px 10px rgba(60,70,160,.18)); }
+      .script, .pull, .run b { background: var(--sheen); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)); }
       .wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--pad); }
       .small { font-size: .88em; }
 
@@ -472,7 +462,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .c2 { stroke: var(--rose); fill: rgba(233,168,192,.18); transition-delay: .3s; }
       .c3 { stroke: #5f7fd0; fill: rgba(142,166,226,.2); transition-delay: .6s; }
       .venn.in .c { stroke-dashoffset: 0; }
-      .vt { font-family: var(--script); font-size: 50px; fill: var(--night); }
+      .vt { font-family: var(--script); font-size: 50px; fill: #1a2268; }
       .vh { font-family: var(--sans); font-style: italic; font-size: 15px; fill: var(--ink); }
       .vstar { fill: var(--gold); }
 
@@ -497,7 +487,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .card-img img { width: 100%; height: 100%; object-fit: cover; }
       .card-ph { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(160deg, var(--peri), var(--lilac) 60%, #f3e3ee); color: #fff; }
       .star.big { width: 60px; height: 60px; }
-      .card-cap { font-family: var(--script); font-size: 38px; line-height: 1.1; margin-top: 8px; color: #2a4aa8; }
+      .card-cap { font-family: var(--script); font-size: 38px; line-height: 1.1; margin-top: 8px; color: #1a2268; }
       .card-kind { font-size: 14px; font-style: italic; color: #4b5f8c; }
 
       /* lists */

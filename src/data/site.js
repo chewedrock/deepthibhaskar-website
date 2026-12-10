@@ -39,19 +39,18 @@ export const feature = {
 };
 
 export const about = [
-  'Deepthi Bhaskar is a Bangalore-based singer, performer and facilitator. A Carnatic classical vocalist with over 15 years of training and performance, she has worked in playback theatre and as a theatre musician since 2011. Her work explores non-normative, fragmented storytelling, creating dreamscapes from text, body and sound.',
+  'A Carnatic classical vocalist with over 15 years of training and performance, Deepthi has worked in playback theatre and as a theatre musician since 2011. She is drawn to non-normative, fragmented storytelling.',
   'She trained in Carnatic vocals under Smt. Rukmanamma, Vidwan Sri. Neelakantha Acharya and, currently, Vidushi Smt. Srividya Ramanath, and studies contemporary jazz vocals with Anubha Kaul at the Goa Jazz Academy. She teaches voice as visiting faculty at Azim Premji University.',
 ];
 
 // Featured work cards (image grid, like a releases grid)
 export const featured = [
-  { title: 'Songs of Sleep', kind: 'Lullaby concert · 3D binaural audio', year: '2020', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nnik.in/works/songs-of-sleep' },
+  { title: 'Crossing Over', kind: 'Music & sound design · First Drop Theatre', year: '2024', image: '', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
   { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
   { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#theatre' },
 ];
 
 export const music = [
-  { title: 'Songs of Sleep', detail: 'Singer & curator', years: '2018 – present', link: 'https://openthemagazine.com/feature/sing-me-to-sleep' },
   // From the web, Dec 2026: Bangalore International Centre listing (Feb 2025) and TheatreRoom on Medium (Apr 2024)
   { title: 'Spiralling into Desire', detail: 'Sound · movement and video work, Bangalore International Centre', years: '2025', link: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
   { title: 'Crossing Over', detail: 'Music, sound design & vocals · First Drop Theatre', years: '2024', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
@@ -89,7 +88,7 @@ export const workshops = {
 
 // The three circles of her practice (drawn as a hand-made Venn diagram)
 export const practice = {
-  voice: ['Carnatic vocals', 'Jazz vocals', 'Songs of Sleep'],
+  voice: ['Carnatic vocals', 'Jazz vocals', 'Lullabies'],
   body: ['Stage performance', 'Devised theatre', 'Theatre for young audiences'],
   story: ['Playback theatre', 'Theatre of the Oppressed', 'Listening Hour'],
   quote: 'creating dreamscapes from text, body and sound',
