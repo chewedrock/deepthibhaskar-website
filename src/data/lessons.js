@@ -1,6 +1,7 @@
 // Online singing lessons page (/lessons). DRAFT: packages, durations and fees are placeholders for Deepthi to confirm.
 //
-// Booking & payment: each package can carry two links.
+// Booking: the on-page form (#book) sends a booking request by email. Payment is completed over email for now.
+// Later, each package can carry two links:
 //   book: a scheduling link (e.g. Cal.com or Calendly event) where the student picks a time
 //   pay:  a payment link (e.g. Razorpay Payment Page, which takes UPI and Indian cards; or Stripe Payment Link for international students)
 // While both are empty, the button opens an email enquiry with the package name filled in.
@@ -14,10 +15,12 @@ export const lessons = {
 };
 
 export const steps = [
-  ['Choose', 'Pick a single lesson or a package below.'],
-  ['Book', 'Choose a time that suits you from the calendar.'],
-  ['Pay', 'Pay securely by UPI or card to confirm your slot.'],
+  ['Choose', 'Pick a single lesson, a package or a course below.'],
+  ['Book', 'Send your preferred days and times with the booking form.'],
+  ['Pay', 'Deepthi confirms your slot by email and sends the payment details.'],
 ];
+
+export const payNote = 'Online payment is coming soon. For now, to complete payment, write to';
 
 // price: '' shows "Fee on request" until a fee is set, e.g. price: '₹2,000'
 export const packages = [

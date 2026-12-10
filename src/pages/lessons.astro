@@ -2,10 +2,12 @@
 // /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { lessons, steps, packages, courses, faq } from '../data/lessons.js';
+import { lessons, steps, packages, courses, faq, payNote } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
-const action = (p) => p.book || p.pay || enquire(p.name);
-const label = (p) => (p.book ? 'Book a time →' : p.pay ? 'Pay & book →' : 'Enquire →');
+const action = (p) => p.book || '#book';
+const label = () => 'Book →';
+const options = [...packages.map((p) => `${p.name} (${p.count}, ${p.length})`), ...courses.map((c) => `${c.name} (course)`)];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const cloud = (l, t, w, k, o = 1) => ({ l, t, w, k, o });
 const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), cloud(-6, 320, 520, 'lilac', .8)];
 ---
@@ -39,7 +41,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <h3 class="pk-name">{p.name}</h3>
             <p class="pk-note">{p.note}</p>
             <p class="pk-price">{p.price || 'Fee on request'}</p>
-            <a class="btn" href={action(p)} target={p.book || p.pay ? '_blank' : undefined} rel="noopener">{label(p)}</a>
+            <a class="btn" href={action(p)} data-pick={p.name} target={p.book ? '_blank' : undefined} rel="noopener">{label()}</a>
             {p.featured && <span class="pk-flag">most chosen</span>}
           </article>
         ))}
@@ -55,20 +57,71 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <span class="co-name">{c.name}<small>{c.note}</small></span>
             <span class="co-len">{c.length}</span>
             <span class="co-price">{c.price || 'Fee on request'}</span>
-            <a class="btn" href={action(c)} target={c.book || c.pay ? '_blank' : undefined} rel="noopener">{c.book || c.pay ? 'Join →' : 'Enquire →'}</a>
+            <a class="btn" href={action(c)} data-pick={c.name} target={c.book ? '_blank' : undefined} rel="noopener">Book →</a>
           </li>
         ))}
       </ul>
     </section>
 
+
+    <section class="wrap" id="book" aria-labelledby="bk-h">
+      <div class="sec-head"><span class="num">(04)</span><h2 id="bk-h" class="script">book</h2><p class="aside">request a slot</p></div>
+      <div class="book-grid">
+        <form class="bform" id="bform">
+          <label class="full"><span class="lab">Lesson or course</span>
+            <select name="what" id="bwhat" required>
+              {options.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </label>
+          <label><span class="lab">Name</span><input name="name" required autocomplete="name" /></label>
+          <label><span class="lab">Email</span><input name="email" type="email" required autocomplete="email" /></label>
+          <fieldset class="full"><legend class="lab">Preferred days</legend>
+            <div class="checks">{days.map((d) => <label class="chk"><input type="checkbox" name="days" value={d} /><span>{d}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="full"><legend class="lab">Preferred time</legend>
+            <div class="checks">{['Morning', 'Afternoon', 'Evening'].map((t) => <label class="chk"><input type="checkbox" name="times" value={t} /><span>{t}</span></label>)}</div>
+          </fieldset>
+          <label><span class="lab">Your time zone</span><input name="tz" id="btz" /></label>
+          <label><span class="lab">Start from</span><input name="start" type="date" /></label>
+          <label class="full"><span class="lab">Anything to share? (experience, goals)</span><textarea name="note" rows="3"></textarea></label>
+          <button type="submit" class="full">Send booking request →</button>
+        </form>
+        <aside class="pay-note">
+          <p class="lab">Payment</p>
+          <p>{payNote} <a href={enquire('Payment')}>{site.email}</a>. Your slot is confirmed once payment is received.</p>
+          <p class="lab soft">Your request opens in your email app, ready to send.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="wrap" aria-labelledby="faq-h">
-      <div class="sec-head"><span class="num">(04)</span><h2 id="faq-h" class="script">questions</h2></div>
+      <div class="sec-head"><span class="num">(05)</span><h2 id="faq-h" class="script">questions</h2></div>
       <div class="faq">
         {faq.map(([q, a]) => <details class="reveal"><summary>{q}</summary><p>{a}</p></details>)}
       </div>
       <p class="lh-end">Not sure where to start? <a class="mail" href={enquire('Where should I start?')}>Write to {site.email}</a></p>
     </section>
   </main>
+  <script>
+    // pre-select the lesson when a "Book" button is used, and guess the visitor's time zone
+    const what = document.getElementById('bwhat');
+    const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
+    document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
+    try { document.getElementById('btz').value = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+    document.getElementById('bform').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const f = new FormData(ev.target);
+      const lines = [
+        `Lesson: ${f.get('what')}`,
+        `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
+        `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
+        `Time zone: ${f.get('tz') || '-'}`,
+        `Start from: ${f.get('start') || 'flexible'}`,
+        '', f.get('note') || '', '', `${f.get('name')}`, `${f.get('email')}`,
+      ];
+      location.href = `mailto:mail@deepthibhaskar.com?subject=${encodeURIComponent(`Lesson booking: ${f.get('what')}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    });
+  </script>
 </Base>
 
 <style is:global>
@@ -110,6 +163,25 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .faq details p { margin-top: 8px; max-width: 680px; }
   .lh-end { margin-top: 48px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; display: grid; gap: 10px; }
   .lh-end .mail { font-family: var(--sans); text-transform: none; letter-spacing: 0; justify-self: start; }
+  .book-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+  .bform { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+  .bform .full { grid-column: 1 / -1; }
+  .bform label, .bform fieldset { display: grid; gap: 6px; border: 0; min-width: 0; }
+  .lab { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .lab.soft { margin-top: 14px; }
+  .bform input:not([type=checkbox]), .bform select, .bform textarea { width: 100%; font: inherit; font-size: var(--fs-body); color: var(--ink); background: rgba(255,255,255,.4); border: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; border-radius: 0; }
+  .bform select { appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--night-dk) 50%), linear-gradient(-45deg, transparent 50%, var(--night-dk) 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .bform input:focus, .bform select:focus, .bform textarea:focus { outline: none; border-color: var(--night-dk); background-color: rgba(255,255,255,.7); }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; }
+  .chk span { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 7px 12px; color: var(--night-dk); }
+  .chk input:checked + span { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
+  .chk input:focus-visible + span { outline: 2px solid var(--night); outline-offset: 2px; }
+  .bform button { justify-self: start; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .12em; text-transform: uppercase; background: var(--night-dk); color: var(--cream); border: 1px solid var(--night-dk); padding: 14px 22px; cursor: pointer; }
+  .bform button:hover { background: var(--rose); border-color: var(--rose); }
+  .pay-note { border: 1px solid var(--line); padding: 22px; background: rgba(255,255,255,.35); display: grid; gap: 10px; }
+  .pay-note a { color: var(--night-dk); text-underline-offset: 4px; }
   .nav a[aria-current='page'] { text-decoration: line-through; color: var(--rose); }
   @media (max-width: 960px) {
     .packs { grid-template-columns: 1fr 1fr; }
@@ -124,5 +196,6 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     .packs { grid-template-columns: 1fr; }
     .pack + .pack { border-left: 0; border-top: 1px solid var(--line); }
     .course-list li { grid-template-columns: 1fr; gap: 6px; }
+    .book-grid, .bform { grid-template-columns: 1fr; }
   }
 </style>
