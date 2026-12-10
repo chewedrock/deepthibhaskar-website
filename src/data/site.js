@@ -15,7 +15,7 @@ export const site = {
 export const hero = {
   // Set to a hi-res live performance photo (e.g. '/media/hero.jpg'). Empty = dusk gradient background.
   image: '',
-  headline: ['Voice,', 'body', '& story'],
+  kicker: 'Voice, body & story',
 };
 
 // "Now" rows, styled like a concert list.
