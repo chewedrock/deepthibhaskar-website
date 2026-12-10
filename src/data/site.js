@@ -90,9 +90,11 @@ export const workshops = {
 
 // The three circles of her practice (drawn as a hand-made Venn diagram)
 export const practice = {
-  voice: ['Carnatic vocals', 'Jazz vocals', 'Lullabies'],
-  body: ['Stage performance', 'Devised theatre', 'Theatre for young audiences'],
-  story: ['Playback theatre', 'Theatre of the Oppressed', 'Listening Hour'],
+  // three circles of what she teaches (labels match the hero: sing, listen & learn)
+  voice: ['Carnatic vocals', 'Jazz & contemporary', 'Lullabies'],
+  body: ['Playback theatre', 'Theatre of the Oppressed', 'Listening Hour'],
+  story: ['One-to-one online', 'Azim Premji University', 'Schools & groups'],
+  labels: ['sing', 'listen', 'learn'],
   quote: 'creating dreamscapes from text, body and sound',
 };
 
