@@ -10,7 +10,7 @@ export const lessons = {
   title: 'singing lessons',
   intro:
     'One-to-one voice lessons online, for beginners and for singers who want to go deeper. Lessons draw on Carnatic training, contemporary and jazz vocals, and years of voice work with actors and students.',
-  for: ['Complete beginners', 'Carnatic students', 'Actors & speakers', 'Singers returning to practice'],
+  for: ['Complete beginners', 'Carnatic students', 'Actors & speakers', 'Singers coming back to singing'],
   where: 'All lessons are one-to-one · online over video call · Bengaluru in person on request',
 };
 
@@ -26,8 +26,8 @@ export const payNote = 'Online payment is coming soon. For now, to complete paym
 export const packages = [
   { name: 'First lesson', length: '30 min', count: '1 lesson', note: 'Meet, warm up together and talk about what you want from your voice.', price: '', book: '', pay: '' },
   { name: 'Single lesson', length: '60 min', count: '1 lesson', note: 'A full lesson on breath, tone, pitch and repertoire of your choice.', price: '', book: '', pay: '' },
-  { name: 'Monthly practice', length: '60 min', count: '4 lessons', note: 'One lesson a week for a month, with practice notes and recordings between sessions.', price: '', book: '', pay: '', featured: true },
-  { name: 'Deep practice', length: '60 min', count: '8 lessons', note: 'Two months of weekly lessons for steady, lasting progress.', price: '', book: '', pay: '' },
+  { name: 'One month', length: '60 min', count: '4 lessons', note: 'One lesson a week for a month, with notes and recordings to sing along with between sessions.', price: '', book: '', pay: '', featured: true },
+  { name: 'Two months', length: '60 min', count: '8 lessons', note: 'Two months of weekly lessons for steady, lasting progress.', price: '', book: '', pay: '' },
 ];
 
 export const courses = [
