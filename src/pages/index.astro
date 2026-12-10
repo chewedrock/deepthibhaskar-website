@@ -44,6 +44,8 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       @font-face { font-family: 'Nunito Sans'; font-weight: 300; font-style: italic; font-display: swap; src: url(/fonts/nunito-300-italic.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 400; font-display: swap; src: url(/fonts/nunito-400-normal.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/nunito-400-italic.woff2) format('woff2'); }
+      @font-face { font-family: 'Space Mono'; font-weight: 400; font-display: swap; src: url(/fonts/mono-400.woff2) format('woff2'); }
+      @font-face { font-family: 'Space Mono'; font-weight: 700; font-display: swap; src: url(/fonts/mono-700.woff2) format('woff2'); }
       @font-face { font-family: 'Nunito Sans'; font-weight: 600; font-display: swap; src: url(/fonts/nunito-600-normal.woff2) format('woff2'); }
     </style>
   </head>
@@ -60,6 +62,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
     </svg>
     <svg class="chalk" aria-hidden="true"><rect width="100%" height="100%" filter="url(#chalk)" /></svg>
     <a class="skip" href="#main">Skip to content</a>
+    <p class="ribbon" aria-hidden="true">Deepthi Bhaskar — voice / body / story — Bengaluru — {year}</p>
 
     <header class="bar" id="bar">
       <a class="mark" href="#top" aria-label={`${site.name}, back to top`}>Deepthi Bhaskar</a>
@@ -76,17 +79,24 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- HERO: night sky -->
       <section class="hero stars" id="top">
         {heroClouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
+        <p class="hm hm-tl">(singer / performer / facilitator)</p>
+        <p class="hm hm-tr">Bengaluru, IN<br />12.97° N · 77.59° E</p>
         <div class="hero-inner">
-          <h1 class="script hero-title"><span class="sr">{site.name}: </span>voice, body <span class="amp">&amp;</span> story</h1>
-          <p class="hero-sub">Songs, stage and stories with <b style="white-space:nowrap">Deepthi Bhaskar</b></p>
-          <p class="hero-gold">Carnatic vocals <i>●</i> Playback theatre <i>●</i> Workshops</p>
-          <p class="hero-small">Singer, performer &amp; facilitator · Bangalore</p>
-          <button class="drone" id="drone" aria-pressed="false">
-            <span class="drone-dot" aria-hidden="true"></span>
-            <span>listen to a drone, Sa &amp; Pa</span>
-          </button>
+          <p class="sr">{site.name}</p>
+          <h1 class="script hero-title"><span class="h1a">voice,</span><span class="h1b">body</span><span class="h1c">&amp; story</span></h1>
+          <div class="hero-side">
+            <p class="hero-sub">Songs, stage and stories with <b style="white-space:nowrap">Deepthi Bhaskar</b>.</p>
+            <p class="hero-gold">Carnatic vocals / Playback theatre / Workshops</p>
+            <button class="drone" id="drone" aria-pressed="false">
+              <span class="drone-dot" aria-hidden="true"></span>
+              <span>play a drone · Sa &amp; Pa</span>
+            </button>
+          </div>
         </div>
-        <a class="scroll-cue" href="#now" aria-label="Scroll to Now">~ scroll gently ~</a>
+        <ol class="hm hm-bl index" aria-label="Index">
+          {nav.map(([label, href], i) => <li><a href={href}><span>{String(i + 1).padStart(2, '0')}</span> {label}</a></li>)}
+        </ol>
+        <a class="scroll-cue" href="#now" aria-label="Scroll to Now">↓ scroll</a>
       </section>
 
       <!-- MARQUEE -->
@@ -100,7 +110,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="now wrap" id="now" aria-labelledby="now-h">
         <div class="cloud pink" style="left:70%;top:-40px;width:520px;opacity:.6" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">01</span>
+          <span class="num">(01)</span>
           <h2 id="now-h" class="script">now</h2>
           <p class="aside">what she's up to these days</p>
         </div>
@@ -119,7 +129,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="practice wrap" id="practice" aria-labelledby="pr-h">
         <div class="cloud lilac" style="left:55%;top:40px;width:620px;opacity:.55" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">02</span>
+          <span class="num">(02)</span>
           <h2 id="pr-h" class="script">practice</h2>
         </div>
         <div class="practice-grid">
@@ -150,13 +160,13 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="cloud lilac" style="left:-14%;top:60px;width:560px;opacity:.6" aria-hidden="true"></div>
         <figure class="poster reveal">
           <img src="/media/songs-of-sleep-poster.jpg" alt="Songs of Sleep poster: a sheep floating through a pastel night sky" loading="lazy" />
-          <figcaption>poster art by Natalia Rebecca Isaac</figcaption>
+          <figcaption>Fig. 1 — Songs of Sleep, poster, 2020. Art: Natalia Rebecca Isaac</figcaption>
         </figure>
         <div class="feature-text reveal">
-          <p class="aside">a favourite</p>
+          <p class="aside">a favourite / 2018 →</p>
           <h2 id="feat-h" class="script">{feature.title.toLowerCase()}</h2>
           <p>{feature.text}</p>
-          <a class="btn" href={feature.link} target="_blank" rel="noopener">{feature.linkLabel}</a>
+          <a class="btn" href={feature.link} target="_blank" rel="noopener">{feature.linkLabel} →</a>
           {feature.press && <a class="press" href={feature.press.url} target="_blank" rel="noopener">{feature.press.label} ↗</a>}
         </div>
       </section>
@@ -165,7 +175,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="wrap" id="music" aria-labelledby="music-h">
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">03</span>
+          <span class="num">(03)</span>
           <h2 id="music-h" class="script">music</h2>
           <p class="aside">Carnatic roots, jazz &amp; folk branches</p>
         </div>
@@ -191,7 +201,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="wrap" id="theatre" aria-labelledby="theatre-h">
         <div class="cloud pink" style="left:-10%;top:10px;width:560px;opacity:.5" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">04</span>
+          <span class="num">(04)</span>
           <h2 id="theatre-h" class="script">theatre</h2>
           <p class="aside">on stage since 2010</p>
         </div>
@@ -210,7 +220,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="cloud pink" style="left:60%;top:80px;width:600px;opacity:.7" aria-hidden="true"></div>
         <div class="ws-inner">
           <div class="sec-head">
-            <span class="num">05</span>
+            <span class="num">(05)</span>
             <h2 id="ws-h" class="script">workshops</h2>
             <p class="aside">come sing, play &amp; listen</p>
           </div>
@@ -218,19 +228,19 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
           <ul class="chips">{workshops.offers.map((o) => <li class="reveal">{o}</li>)}</ul>
           <p class="small reveal">{workshops.credentials}</p>
           <p class="small soft reveal">Taught at {workshops.taught}</p>
-          <a class="btn" href="#contact">Enquire about a workshop</a>
+          <a class="btn" href="#contact">Enquire about a workshop →</a>
         </div>
       </section>
       <!-- PRESS -->
       <section class="wrap press-sec" id="press" aria-labelledby="press-h">
         <div class="sec-head">
-          <span class="num">06</span>
+          <span class="num">(06)</span>
           <h2 id="press-h" class="script">elsewhere</h2>
           <p class="aside">press, listings &amp; programme notes</p>
         </div>
         <ul class="press-list">
           {press.map((p) => (
-            <li class="reveal"><a href={p.url} target="_blank" rel="noopener"><span class="p-src">{p.source}</span><span class="p-title">{p.title}</span><span class="p-date">{p.date} ↗</span></a></li>
+            <li class="reveal"><a href={p.url} target="_blank" rel="noopener"><span class="p-date">{p.date}</span><span class="p-title">{p.title}</span><span class="p-src">{p.source} ↗</span></a></li>
           ))}
         </ul>
       </section>
@@ -240,10 +250,13 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
     <footer class="contact" id="contact" aria-labelledby="contact-h">
       <div class="cloud peach" style="left:-6%;top:30px;width:640px;opacity:.8" aria-hidden="true"></div>
       <div class="cloud lilac" style="left:62%;top:160px;width:520px;opacity:.55" aria-hidden="true"></div>
-      <div class="contact-inner">
-        <p class="num">07</p>
+      <div class="contact-inner split">
+        <div class="c-left">
+        <p class="num">(07)</p>
         <h2 id="contact-h" class="script">write to me</h2>
         <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="c-note">For performances, collaborations, workshops and lullabies.</p>
+        </div>
         <form class="form" id="form">
           <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Name" /></label>
           <label><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="Email address" /></label>
@@ -540,6 +553,70 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       .form button:hover { background: var(--night-dk); }
       .tiny { margin-top: 70px; font-size: 13px; font-style: italic; opacity: .8; }
 
+      /* ── BERLIN LAYER: editorial grid, mono meta, hairlines, square edges ── */
+      :root { --mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; --line: rgba(26,35,80,.55); }
+      .ribbon { position: fixed; right: 0; top: 50%; z-index: 45; transform: translate(42%, -50%) rotate(90deg); font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--night-dk); opacity: .7; white-space: nowrap; pointer-events: none; }
+      .nav a, .menu-btn { font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+      .nav a:hover { text-decoration: line-through; text-decoration-thickness: 1px; }
+      .bar.solid { border-bottom: 1px solid var(--line); box-shadow: none; }
+      .hero { place-items: stretch; text-align: left; padding: 110px var(--pad) 70px; }
+      .hero-inner { max-width: none; width: 100%; align-self: center; }
+      .hero-inner::before { inset: -10% 10% -10% -10%; }
+      .hero-title { display: grid; font-size: clamp(84px, 13.5vw, 220px); line-height: .82; }
+      .hero-title > span { display: block; }
+      .h1b { padding-left: 24%; }
+      .h1c { justify-self: end; padding-right: 2%; }
+      .hero-side { width: min(360px, 100%); margin: -1.6em 0 0 4%; border-top: 1px solid var(--line); padding-top: 14px; position: relative; }
+      .hero-sub { font-size: clamp(18px, 1.5vw, 21px); margin: 0; }
+      .hero-gold { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 400; margin-top: 10px; }
+      .drone { border-radius: 0; border: 1px solid var(--line); font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: transparent; margin-top: 18px; }
+      .drone-dot { border-radius: 0; width: 22px; height: 22px; }
+      .drone-dot::after { left: 8px; top: 5px; }
+      .drone[aria-pressed='true'] .drone-dot::after { left: 6px; top: 6px; }
+      .hm { position: absolute; z-index: 2; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--night-dk); line-height: 1.7; opacity: 0; animation: fade 1s ease 1.2s forwards; }
+      .hm-tl { top: 92px; left: var(--pad); }
+      .hm-tr { top: 92px; right: var(--pad); text-align: right; }
+      .hm-bl { bottom: 30px; left: var(--pad); list-style: none; display: flex; gap: 6px 22px; flex-wrap: wrap; max-width: 70%; }
+      .index a { text-decoration: none; } .index a span { color: var(--rose); }
+      .index a:hover { text-decoration: line-through; }
+      .scroll-cue { left: auto; right: var(--pad); transform: none; font-family: var(--mono); font-style: normal; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; bottom: 30px; }
+      .marquee { border-block: 1px solid var(--line); background: transparent; }
+      .sec-head { display: grid; grid-template-columns: 90px 1fr auto; align-items: end; gap: 0 20px; border-top: 1px solid var(--line); padding-top: 12px; }
+      .sec-head .num { align-self: start; font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 13px; letter-spacing: .1em; color: var(--rose); }
+      .sec-head .script { margin-top: -.12em; }
+      .sec-head .aside { align-self: start; font-family: var(--mono); font-style: normal; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; text-align: right; max-width: 260px; }
+      .row-when, .tag, .l-num, .l-year, .card-kind, .p-date, .p-src, .filters button, .chips li, .btn, .form button, .tiny, .poster figcaption, .feature-text .aside { font-family: var(--mono); font-style: normal; letter-spacing: .06em; }
+      .row-when { font-size: 12px; font-weight: 400; }
+      .tag, .filters button, .chips li { border-radius: 0; text-transform: uppercase; font-size: 11px; letter-spacing: .1em; font-weight: 400; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--night-dk); }
+      .chips li { padding: 6px 12px; }
+      .filters button[aria-pressed='true'] { background: var(--night-dk); border-color: var(--night-dk); }
+      .btn, .form button { border-radius: 0; background: transparent; color: var(--night-dk); border: 1px solid var(--night-dk); box-shadow: none; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 400; padding: 12px 20px; }
+      .btn:hover, .form button:hover { background: var(--night-dk); color: var(--cream); transform: none; }
+      .row, .list li { border-color: var(--line) !important; }
+      .row-what { font-weight: 400; }
+      .l-num, .l-year { font-size: 12px; }
+      .poster { padding-bottom: 12px; }
+      .poster figcaption { position: static; margin-top: 10px; font-size: 10.5px; letter-spacing: .04em; line-height: 1.5; }
+      .feature-text .aside { font-size: 11.5px; text-transform: uppercase; letter-spacing: .12em; }
+      .card-kind { font-size: 11px; }
+      .press { font-family: var(--mono); font-style: normal; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+      .pull { border-left: 1px solid var(--line); padding-left: 22px; }
+      .press-list { display: block; }
+      .press-list li { border-top: 1px solid var(--line); }
+      .press-list li:last-child { border-bottom: 1px solid var(--line); }
+      .press-list a { display: grid; grid-template-columns: 150px 1fr 260px; gap: 20px; align-items: baseline; padding: 16px 0; background: none; border: 0; border-radius: 0; box-shadow: none; transition: padding .25s, background .25s; }
+      .press-list a:hover { background: rgba(255,255,255,.35); transform: none; padding-left: 10px; }
+      .p-date { font-size: 12px; text-transform: uppercase; }
+      .p-src { font-size: 11.5px; text-transform: uppercase; text-align: right; color: var(--rose); }
+      .p-title { font-weight: 400; font-size: 1.1em; }
+      .contact { text-align: left; }
+      .contact-inner.split { max-width: 1240px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 60px; align-items: end; border-top: 1px solid var(--line); padding-top: 14px; }
+      .contact .num { font-family: var(--mono); font-style: normal; font-size: 13px; }
+      .c-note { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-top: 18px; color: var(--muted); }
+      .split .form { margin: 0; }
+      .split .tiny { grid-column: 1 / -1; text-transform: uppercase; font-size: 11px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 60px; }
+      .form button { justify-self: start; }
+
       .reveal { opacity: 0; transition: opacity .9s ease; }
       .reveal.in { opacity: 1; }
       @media (prefers-reduced-motion: reduce) {
@@ -567,6 +644,22 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         .form { grid-template-columns: 1fr; }
         .press-list { grid-template-columns: 1fr; }
       }
+      @media (max-width: 860px) {
+        .ribbon { display: none; }
+        .hero-title { font-size: 25vw; }
+        .h1b { padding-left: 14%; }
+        .hero-side { margin: 18px 0 0; }
+        .hm-tl { top: 78px; font-size: 10px; }
+        .hm-tr { display: none; }
+        .hm-bl { display: none; }
+        .sec-head { grid-template-columns: 1fr auto; }
+        .sec-head .script { grid-column: 1 / -1; grid-row: 2; }
+        .sec-head .aside { grid-column: 2; grid-row: 1; }
+        .press-list a { grid-template-columns: 1fr; gap: 2px; }
+        .p-src { text-align: left; }
+        .contact-inner.split { grid-template-columns: 1fr; }
+      }
+
     </style>
   </body>
 </html>
