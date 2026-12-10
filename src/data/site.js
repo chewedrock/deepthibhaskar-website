@@ -15,7 +15,9 @@ export const site = {
 export const hero = {
   // Set to a hi-res live performance photo (e.g. '/media/hero.jpg'). Empty = dusk gradient background.
   image: '',
-  kicker: 'Voice, body & story',
+  line: 'Voice, body & story',
+  // a short handwritten note in the hero
+  note: 'currently on stage in The Day the Crayons Quit',
 };
 
 // "Now" rows, styled like a concert list.
@@ -37,6 +39,13 @@ export const feature = {
 export const about = [
   'Deepthi Bhaskar is a Bangalore-based singer, performer and facilitator. A Carnatic classical vocalist with over 15 years of training and performance, she has worked in playback theatre and as a theatre musician since 2011. Her work explores non-normative, fragmented storytelling, creating dreamscapes from text, body and sound.',
   'She trained in Carnatic vocals under Smt. Rukmanamma, Vidwan Sri. Neelakantha Acharya and, currently, Vidushi Smt. Srividya Ramanath, and studies contemporary jazz vocals with Anubha Kaul at the Goa Jazz Academy. She teaches voice as visiting faculty at Azim Premji University.',
+];
+
+// Featured work cards (image grid, like a releases grid)
+export const featured = [
+  { title: 'Songs of Sleep', kind: 'Lullaby concert · 3D binaural audio', year: '2020', image: '/media/songs-of-sleep.webp', link: 'https://nnik.in/works/songs-of-sleep' },
+  { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
+  { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#theatre' },
 ];
 
 export const music = [
