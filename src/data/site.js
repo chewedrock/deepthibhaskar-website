@@ -20,14 +20,6 @@ export const hero = {
   note: 'currently on stage in The Day the Crayons Quit',
 };
 
-// "Now" rows, styled like a concert list.
-export const now = [
-  { when: 'Now', what: 'The Day the Crayons Quit', where: 'Jugaad Co.', role: 'Performer' },
-  { when: 'Since 2020', what: 'Voice faculty', where: 'Azim Premji University, Bangalore', role: 'Teaching' },
-  { when: 'Since 2019', what: 'Citylamps', where: 'Bangalore', role: 'Co-founder, performer' },
-  { when: 'Since 2018', what: 'Songs of Sleep', where: 'Lullabies from across India', role: 'Singer, curator' },
-];
-
 export const feature = {
   title: 'Songs of Sleep',
   // Origin story from Open Magazine, "Sing Me to Sleep" (Akhila Krishnamurthy, July 2021)

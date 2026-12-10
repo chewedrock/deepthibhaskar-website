@@ -2,7 +2,7 @@
 // /lessons: online singing lessons, packages and courses. Text lives in src/data/lessons.js.
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
-import { lessons, steps, packages, courses, faq, payNote, reduced, availability } from '../data/lessons.js';
+import { lessons, steps, packages, courses, faq, payNote, confirmNote, regions, reduced, availability } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
 const action = (p) => p.book || '#book';
 const label = () => 'Book →';
@@ -34,13 +34,18 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap" id="packages" aria-labelledby="pk-h">
       <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
+      <div class="where" role="group" aria-label="Where are you joining from?">
+        <span class="where-q">Joining from</span>
+        {regions.map(([k, l]) => <button type="button" data-region={k} aria-pressed="false">{l}</button>)}
+        <span class="where-hint" id="whereHint">Choose one to see fees</span>
+      </div>
       <div class="packs">
         {packages.map((p) => (
           <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
             <p class="pk-meta"><span>{p.count}</span><span>{p.length}</span></p>
             <h3 class="pk-name">{p.name}</h3>
             <p class="pk-note">{p.note}</p>
-            <p class="pk-price">{p.price || 'Fee on request'}<span class="fare">reduced rate ✦</span></p>
+            <p class="pk-price price" data-india={p.price.india} data-abroad={p.price.abroad}><span class="pv">·</span><span class="fare">reduced rate ✦</span></p>
             <a class="btn" href={action(p)} data-pick={p.name} target={p.book ? '_blank' : undefined} rel="noopener">{label()}</a>
             {p.featured && <span class="pk-flag">most chosen</span>}
           </article>
@@ -73,7 +78,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <span class="l-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="co-name">{c.name}<small>{c.note}</small></span>
             <span class="co-len">{c.length}</span>
-            <span class="co-price">{c.price || 'Fee on request'}<span class="fare">reduced ✦</span></span>
+            <span class="co-price price" data-india={c.price.india} data-abroad={c.price.abroad}><span class="pv">·</span><span class="fare">reduced ✦</span></span>
             <a class="btn" href={action(c)} data-pick={c.name} target={c.book ? '_blank' : undefined} rel="noopener">Book →</a>
           </li>
         ))}
@@ -82,30 +87,24 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
 
     <section class="wrap" id="availability" aria-labelledby="av-h">
-      <div class="sec-head"><span class="num">(04)</span><h2 id="av-h" class="script">availability</h2><p class="aside">updated {availability.updated}</p></div>
+      <div class="sec-head"><span class="num">(04)</span><h2 id="av-h" class="script">availability</h2><p class="aside" id="avStatus">next two weeks</p></div>
       <div class="av-top">
-        <p class="av-intro">Open slots in a usual week. Pick one and it goes into your booking request below.</p>
-        <div class="av-tz" role="group" aria-label="Show times in">
-          <button type="button" data-tz="ist" aria-pressed="false">India time (IST)</button>
-          <button type="button" data-tz="local" aria-pressed="true">Your time</button>
+        <p class="av-intro">Free times for the next two weeks, between 9 am and 9 pm India time. Pick one and it goes into your booking request below.</p>
+        <div class="av-ctl">
+          <div class="av-tz" role="group" aria-label="Show times in">
+            <button type="button" data-tz="ist" aria-pressed="false">India time</button>
+            <button type="button" data-tz="local" aria-pressed="true">Your time</button>
+          </div>
+          <div class="av-wk" role="group" aria-label="Week">
+            <button type="button" data-wk="0" aria-pressed="true">This week</button>
+            <button type="button" data-wk="1" aria-pressed="false">Next week</button>
+          </div>
         </div>
       </div>
       <div class="av-scroll">
-        <table class="av" id="av">
-          <thead><tr><th scope="col"><span class="sr">Time</span></th>{days.map((d) => <th scope="col">{d}</th>)}</tr></thead>
-          <tbody>
-            {availability.hours.map((h) => (
-              <tr>
-                <th scope="row" class="av-time" data-ist={h}>{h}</th>
-                {days.map((d) => (availability.open[d] || []).includes(h)
-                  ? <td><button type="button" class="slot" data-day={d} data-ist={h} aria-label={`${d} ${h} IST, open`}>open</button></td>
-                  : <td class="shut" aria-label={`${d} ${h}, not available`}>·</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <table class="av" id="av" data-fallback={JSON.stringify(availability.open)}><tbody><tr><td class="av-loading">Loading…</td></tr></tbody></table>
       </div>
-      <p class="av-key"><span class="k-open">open</span><span class="k-shut">· not available</span><span class="av-picked" id="avPicked" aria-live="polite"></span></p>
+      <p class="av-key"><span class="k-open">free</span><span class="k-shut">· busy</span><span class="av-picked" id="avPicked" aria-live="polite"></span></p>
     </section>
 
     <section class="wrap" id="book" aria-labelledby="bk-h">
@@ -115,6 +114,12 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
           <label class="full"><span class="lab">Lesson or course</span>
             <select name="what" id="bwhat" required>
               {options.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </label>
+          <label class="full"><span class="lab">Joining from</span>
+            <select name="from" id="bfrom" required>
+              <option value="">Choose…</option>
+              {regions.map(([k, l]) => <option value={k}>{l}</option>)}
             </select>
           </label>
           <label><span class="lab">Name</span><input name="name" required autocomplete="name" /></label>
@@ -134,7 +139,9 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         </form>
         <aside class="pay-note">
           <p class="lab">Payment</p>
-          <p>{payNote} <a href={enquire('Payment')}>{site.email}</a>. Your slot is confirmed once payment is received.</p>
+          <p>{payNote} <a href={enquire('Payment')}>{site.email}</a>.</p>
+          <p class="lab">Confirmation</p>
+          <p>{confirmNote}</p>
           <p class="lab soft">Your request opens in your email app, ready to send.</p>
         </aside>
       </div>
@@ -153,35 +160,82 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
     document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
-    // availability: convert IST slot times to the visitor's time zone, and pick a slot into the form
+    // where the visitor joins from: prices appear only after a choice, pre-selected from location
+    const regionBtns = document.querySelectorAll('[data-region]');
+    const fromSel = document.getElementById('bfrom');
+    let detected = '';
+    const setRegion = (r, save = true) => {
+      regionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === r)));
+      document.querySelectorAll('.price').forEach((el) => { el.querySelector('.pv').textContent = el.dataset[r] || 'Fee on request'; el.classList.add('shown'); });
+      document.getElementById('whereHint').hidden = true;
+      fromSel.value = r;
+      if (save) try { localStorage.setItem('region', r); } catch {}
+    };
+    regionBtns.forEach((b) => b.addEventListener('click', () => setRegion(b.dataset.region)));
+    fromSel.addEventListener('change', () => fromSel.value && setRegion(fromSel.value));
+    const tzGuess = () => { try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'india' : 'abroad'; } catch { return ''; } };
+    (async () => {
+      let saved = ''; try { saved = localStorage.getItem('region') || ''; } catch {}
+      try { const r = await fetch('/api/where'); if (r.ok) { const j = await r.json(); detected = j.country || ''; if (!saved && j.region) return setRegion(j.region, false); } } catch {}
+      if (saved) return setRegion(saved, false);
+      const g = tzGuess(); if (g) setRegion(g, false);
+    })();
+
+    // availability: free / busy from Deepthi's calendar (via /api/availability), else her usual week
+    const IST = 330 * 60000, HOURS = Array.from({ length: 12 }, (_, i) => String(9 + i).padStart(2, '0') + ':00');
     const userTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return 'UTC'; } })();
-    const dayIdx = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
-    const toLocal = (day, hm) => {
-      const [h, m] = hm.split(':').map(Number);
-      const base = Date.UTC(2026, 0, 5 + dayIdx[day], h, m) - 330 * 60000; // Mon 5 Jan 2026, IST = UTC+5:30
-      const d = new Date(base);
-      const t = new Intl.DateTimeFormat('en-GB', { timeZone: userTz, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
-      const wd = new Intl.DateTimeFormat('en-GB', { timeZone: userTz, weekday: 'short' }).format(d);
-      return { t, wd };
+    const instant = (date, hm) => { const [y, m, d] = date.split('-').map(Number); const [h, mi] = hm.split(':').map(Number); return new Date(Date.UTC(y, m - 1, d, h, mi) - IST); };
+    const fmt = (o, tz) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o });
+    const tLocal = (dt) => fmt({ hour: '2-digit', minute: '2-digit', hour12: false }, userTz).format(dt);
+    const dayLabel = (date) => fmt({ weekday: 'short', day: 'numeric', month: 'short' }, 'Asia/Kolkata').format(instant(date, '12:00'));
+    const sameTz = tLocal(instant('2026-01-05', '12:00')) === '12:00';
+    const table = document.getElementById('av');
+    let days = [], mode = sameTz ? 'ist' : 'local', week = 0;
+    const fallback = () => {
+      const open = JSON.parse(table.dataset.fallback || '{}'), out = [], now = Date.now();
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(now + IST + i * 864e5), date = d.toISOString().slice(0, 10);
+        const wd = fmt({ weekday: 'short' }, 'Asia/Kolkata').format(instant(date, '12:00'));
+        out.push({ date, free: (open[wd] || []).filter((h) => HOURS.includes(h) && +instant(date, h) > now + 12 * 36e5) });
+      }
+      return out;
     };
-    const sameTz = toLocal('Mon', '12:00').t === '12:00';
-    const tzBtns = document.querySelectorAll('.av-tz button');
-    const render = (mode) => {
-      tzBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tz === mode)));
-      document.querySelectorAll('.av-time').forEach((th) => { th.textContent = mode === 'ist' ? th.dataset.ist : toLocal('Mon', th.dataset.ist).t; });
-      document.querySelectorAll('.slot').forEach((b) => { const l = toLocal(b.dataset.day, b.dataset.ist); b.title = mode === 'ist' ? `${b.dataset.day} ${b.dataset.ist} IST` : `${l.wd} ${l.t} your time`; });
+    const draw = () => {
+      const wk = days.slice(week * 7, week * 7 + 7);
+      const picked = document.getElementById('bslot').dataset.key;
+      let html = '<thead><tr><th scope="col"><span class="sr">Time</span></th>' + wk.map((d) => `<th scope="col">${dayLabel(d.date).replace(/ \w+$/, '')}</th>`).join('') + '</tr></thead><tbody>';
+      for (const h of HOURS) {
+        html += `<tr><th scope="row" class="av-time">${mode === 'ist' ? h : tLocal(instant(wk[0].date, h))}</th>`;
+        for (const d of wk) {
+          const key = `${d.date} ${h}`;
+          html += d.free.includes(h)
+            ? `<td><button type="button" class="slot" data-key="${key}" ${picked === key ? 'aria-pressed="true"' : ''} title="${dayLabel(d.date)}, ${h} India time${sameTz ? '' : ` / ${tLocal(instant(d.date, h))} your time`}">free</button></td>`
+            : '<td class="shut">·</td>';
+        }
+        html += '</tr>';
+      }
+      table.innerHTML = html + '</tbody>';
     };
-    tzBtns.forEach((b) => b.addEventListener('click', () => render(b.dataset.tz)));
-    if (sameTz) document.querySelector('.av-tz').hidden = true;
-    render(sameTz ? 'ist' : 'local');
-    document.querySelectorAll('.slot').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('.slot[aria-pressed]').forEach((x) => x.removeAttribute('aria-pressed'));
-      b.setAttribute('aria-pressed', 'true');
-      const l = toLocal(b.dataset.day, b.dataset.ist);
-      const txt = `${b.dataset.day} ${b.dataset.ist} IST` + (sameTz ? '' : ` (${l.wd} ${l.t} your time)`);
-      document.getElementById('bslot').value = txt;
+    document.querySelectorAll('.av-tz button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.tz; document.querySelectorAll('.av-tz button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+    document.querySelectorAll('.av-wk button').forEach((b) => b.addEventListener('click', () => { week = +b.dataset.wk; document.querySelectorAll('.av-wk button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); }));
+    if (sameTz) document.querySelector('.av-tz').hidden = true; else document.querySelectorAll('.av-tz button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tz === mode)));
+    table.addEventListener('click', (e) => {
+      const b = e.target.closest('.slot'); if (!b) return;
+      const [date, h] = b.dataset.key.split(' ');
+      const txt = `${dayLabel(date)}, ${h} India time` + (sameTz ? '' : ` (${fmt({ weekday: 'short', day: 'numeric', month: 'short' }, userTz).format(instant(date, h))}, ${tLocal(instant(date, h))} your time)`);
+      const input = document.getElementById('bslot'); input.value = txt; input.dataset.key = b.dataset.key;
       document.getElementById('avPicked').textContent = `Picked: ${txt}`;
-    }));
+      draw();
+    });
+    (async () => {
+      try {
+        const r = await fetch('/api/availability');
+        const j = r.ok ? await r.json() : null;
+        if (j && j.live && j.days) { days = j.days; document.getElementById('avStatus').textContent = 'live from her calendar'; }
+        else throw 0;
+      } catch { days = fallback(); document.getElementById('avStatus').textContent = 'usual week'; }
+      draw();
+    })();
     try { document.getElementById('btz').value = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
     document.getElementById('bform').addEventListener('submit', (ev) => {
       ev.preventDefault();
@@ -191,6 +245,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         `Chosen slot: ${f.get('slot') || '-'}`,
         `Preferred days: ${f.getAll('days').join(', ') || 'any'}`,
         `Preferred time: ${f.getAll('times').join(', ') || 'any'}`,
+        `Joining from: ${f.get('from') === 'india' ? 'India' : 'Outside India'}${detected ? ` (${detected})` : ''}`,
         `Time zone: ${f.get('tz') || '-'}`,
         `Start from: ${f.get('start') || 'flexible'}`,
         `Reduced rate: ${f.get('reduced') ? 'yes' : 'no'}`,
@@ -281,6 +336,22 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .av-tz button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
   .av-tz button + button { border-left: 0; }
   .av-tz button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
+  .av-ctl { display: flex; gap: 12px; flex-wrap: wrap; }
+  .av-wk { display: flex; }
+  .av-wk button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
+  .av-wk button + button { border-left: 0; }
+  .av-wk button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
+  .av-loading { text-align: left !important; color: var(--muted); padding: 20px 0 !important; }
+  .where { display: flex; align-items: center; gap: 0; flex-wrap: wrap; margin-bottom: 22px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
+  .where-q { color: var(--muted); margin-right: 14px; }
+  .where button { font: inherit; letter-spacing: inherit; text-transform: inherit; background: rgba(255,255,255,.4); border: 1px solid var(--night-dk); color: var(--night-dk); padding: 9px 14px; cursor: pointer; }
+  .where button + button { border-left: 0; }
+  .where button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); }
+  .where-hint { margin-left: 14px; color: var(--rose); }
+  .where-hint .nudge { display: inline-block; }
+  .price .pv { color: var(--muted); }
+  .price:not(.shown) .pv { opacity: .5; }
+  .price.shown .pv { color: inherit; }
   .av-scroll { overflow-x: auto; }
   .av { border-collapse: collapse; width: 100%; min-width: 560px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .08em; text-transform: uppercase; }
   .av th { font-weight: 400; color: var(--muted); padding: 8px 4px; border-bottom: 1px solid var(--night-dk); text-align: center; }

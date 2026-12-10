@@ -8,7 +8,7 @@
 // (alexanderschubert.net) and a sliding band (nnik.in).
 // All text lives in src/data/site.js.
 import Base from '../layouts/Base.astro';
-import { site, now, feature, featured, about, work, workshops, practice, press } from '../data/site.js';
+import { site, feature, featured, about, work, workshops, practice, press } from '../data/site.js';
 const nav = [['About', '#about'], ['Theatre & music', '#work'], ['Lessons', '/lessons'], ['Press', '#press'], ['Contact', '#contact']];
 const year = new Date().getFullYear();
 const filters = [['all', 'All'], ['theatre', 'Theatre'], ['music', 'Music'], ['facilitate', 'Facilitating']];
@@ -36,30 +36,11 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <a class="scroll-cue" href="#now" aria-label="Scroll to Now">↓ scroll</a>
       </section>
 
-      <!-- NOW -->
-      <section class="now wrap" id="now" aria-labelledby="now-h">
-        <div class="cloud pink" style="left:70%;top:-40px;width:520px;opacity:.6" aria-hidden="true"></div>
-        <div class="sec-head">
-          <span class="num">(01)</span>
-          <h2 id="now-h" class="script">now</h2>
-          <p class="aside">current work</p>
-        </div>
-        <ul class="rows">
-          {now.map((r) => (
-            <li class="row reveal">
-              <span class="row-when">{r.when}</span>
-              <span class="row-what">{r.what}<small>{r.where}</small></span>
-              <span class="tag">{r.role}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <!-- PRACTICE -->
       <section class="practice wrap" id="about" aria-labelledby="pr-h">
         <div class="cloud lilac" style="left:55%;top:40px;width:620px;opacity:.55" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(02)</span>
+          <span class="num">(01)</span>
           <h2 id="pr-h" class="script">about</h2>
         </div>
         <div class="practice-grid">
@@ -105,7 +86,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <section class="wrap" id="work" aria-labelledby="work-h">
         <div class="cloud pink" style="left:66%;top:-30px;width:560px;opacity:.75" aria-hidden="true"></div>
         <div class="sec-head">
-          <span class="num">(03)</span>
+          <span class="num">(02)</span>
           <h2 id="work-h" class="script">theatre &amp; music</h2>
           <p class="aside">since 2010</p>
         </div>
@@ -142,7 +123,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
         <div class="cloud pink" style="left:60%;top:80px;width:600px;opacity:.7" aria-hidden="true"></div>
         <div class="ws-inner">
           <div class="sec-head">
-            <span class="num">(04)</span>
+            <span class="num">(03)</span>
             <h2 id="ws-h" class="script">workshops</h2>
             
           </div>
@@ -156,7 +137,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- PRESS -->
       <section class="wrap press-sec" id="press" aria-labelledby="press-h">
         <div class="sec-head">
-          <span class="num">(05)</span>
+          <span class="num">(04)</span>
           <h2 id="press-h" class="script">elsewhere</h2>
           <p class="aside">press</p>
         </div>
@@ -174,7 +155,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <div class="cloud lilac" style="left:62%;top:160px;width:520px;opacity:.55" aria-hidden="true"></div>
       <div class="contact-inner split">
         <div class="c-left">
-        <p class="num">(06)</p>
+        <p class="num">(05)</p>
         <h2 id="contact-h" class="script">write to me</h2>
         <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
         
