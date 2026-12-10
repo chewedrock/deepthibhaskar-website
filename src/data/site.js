@@ -39,8 +39,10 @@ export const feature = {
 };
 
 export const about = [
-  'A Carnatic classical vocalist with over 15 years of training and performance, Deepthi has worked in playback theatre and as a theatre musician since 2011. She is drawn to non-normative, fragmented storytelling.',
-  'She trained in Carnatic vocals under Smt. Rukmanamma, Vidwan Sri. Neelakantha Acharya and, currently, Vidushi Smt. Srividya Ramanath, and studies contemporary jazz vocals with Anubha Kaul at the Goa Jazz Academy. She teaches voice as visiting faculty at Azim Premji University.',
+  // Facts from her CV, Open Magazine (2021), Pickle Factory (2025), BIC (2025) and TheatreRoom (2024).
+  'Deepthi Bhaskar is a voice teacher, singer and performer based in Bengaluru. Her work moves between voice, body and story: Carnatic music, which she has studied and performed for over fifteen years; devised and physical theatre; and playback theatre, where an audience’s own stories are improvised back to them on the spot.',
+  'She teaches voice as visiting faculty at Azim Premji University, and leads sessions in singing, theatre, playback theatre and Theatre of the Oppressed for schools, educators and communities. With Akash Narendran she co-founded the theatre group Citylamps and Songs of Sleep, a concert of lullabies from across India.',
+  'On stage she has worked with Tahatto, The Actors Collective, Jugaad Co. and the Luxembourg dance company AWA, and she makes music and sound for theatre and movement, from First Drop Theatre’s Crossing Over to Strange Undertones at Arts House, Melbourne. She trained in Carnatic vocals under Smt. Rukmanamma, Vidwan Sri. Neelakantha Acharya and Vidushi Smt. Srividya Ramanath, and studies jazz vocals with Anubha Kaul at the Goa Jazz Academy.',
 ];
 
 // Featured work cards (image grid, like a releases grid)
