@@ -5,8 +5,8 @@ import { site } from '../data/site.js';
 import { lessons, steps, packages, courses, faq, payNote, confirmNote, reduced, availability } from '../data/lessons.js';
 const enquire = (name) => `mailto:${site.email}?subject=${encodeURIComponent(`Lessons: ${name}`)}`;
 const action = (p) => p.book || '#book';
-const label = () => 'Book →';
-const options = [...packages.map((p) => `${p.name} (${p.count}, ${p.length})`), ...courses.map((c) => `${c.name} (course)`)];
+const label = () => 'Book to see fee →';
+const options = [...packages.map((p) => [`${p.name} (${p.count}, ${p.length})`, p.price]), ...courses.map((c) => [`${c.name} (course)`, c.price])];
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const cloud = (l, t, w, k, o = 1) => ({ l, t, w, k, o });
 const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), cloud(-6, 320, 520, 'lilac', .8)];
@@ -34,21 +34,13 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
 
     <section class="wrap" id="packages" aria-labelledby="pk-h">
       <div class="sec-head"><span class="num">(02)</span><h2 id="pk-h" class="script">lessons</h2><p class="aside">one-to-one</p></div>
-      <div class="where" id="where" aria-live="polite">
-        <span class="where-q">Joining from</span>
-        <span class="where-auto" id="whereAuto">…</span>
-        <span class="where-pick" id="wherePick" hidden>
-          <button type="button" data-region="india" aria-pressed="false">India</button><button type="button" data-region="abroad" aria-pressed="false">Outside India</button>
-          <span class="where-hint">Choose one to see fees</span>
-        </span>
-      </div>
       <div class="packs">
         {packages.map((p) => (
           <article class={`pack reveal ${p.featured ? 'pick' : ''}`}>
             <p class="pk-meta"><span>{p.count}</span><span>{p.length}</span></p>
             <h3 class="pk-name">{p.name}</h3>
             <p class="pk-note">{p.note}</p>
-            <p class="pk-price price" data-india={p.price.india} data-abroad={p.price.abroad}><span class="pv">·</span><span class="fare">reduced rate ✦</span></p>
+            <p class="fare">reduced rate available ✦</p>
             <a class="btn" href={action(p)} data-pick={p.name} target={p.book ? '_blank' : undefined} rel="noopener">{label()}</a>
             {p.featured && <span class="pk-flag">most chosen</span>}
           </article>
@@ -81,8 +73,8 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
             <span class="l-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="co-name">{c.name}<small>{c.note}</small></span>
             <span class="co-len">{c.length}</span>
-            <span class="co-price price" data-india={c.price.india} data-abroad={c.price.abroad}><span class="pv">·</span><span class="fare">reduced ✦</span></span>
-            <a class="btn" href={action(c)} data-pick={c.name} target={c.book ? '_blank' : undefined} rel="noopener">Book →</a>
+            <span class="co-price"><span class="fare">reduced rate ✦</span></span>
+            <a class="btn" href={action(c)} data-pick={c.name} target={c.book ? '_blank' : undefined} rel="noopener">{label()}</a>
           </li>
         ))}
       </ul>
@@ -116,9 +108,21 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
         <form class="bform" id="bform">
           <label class="full"><span class="lab">Lesson or course</span>
             <select name="what" id="bwhat" required>
-              {options.map((o) => <option value={o}>{o}</option>)}
+              {options.map(([o, pr]) => <option value={o} data-india={pr.india} data-abroad={pr.abroad}>{o}</option>)}
             </select>
           </label>
+          <div class="fee-box full" aria-live="polite">
+            <div class="fee-main"><span class="lab">Fee</span><b id="feeVal">·</b></div>
+            <div class="where" id="where" aria-live="polite">
+              <span class="where-q">Joining from</span>
+              <span class="where-auto" id="whereAuto">…</span>
+              <span class="where-pick" id="wherePick" hidden>
+                <button type="button" data-region="india" aria-pressed="false">India</button><button type="button" data-region="abroad" aria-pressed="false">Outside India</button>
+                <span class="where-hint">Choose one to see fees</span>
+              </span>
+            </div>
+            <p class="fare">Queer &amp; trans students: reduced rate ✦ tick the box below</p>
+          </div>
           <label><span class="lab">Name</span><input name="name" required autocomplete="name" /></label>
           <label><span class="lab">Email</span><input name="email" type="email" required autocomplete="email" /></label>
           <fieldset class="full"><legend class="lab">Preferred days</legend>
@@ -156,14 +160,17 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
     // pre-select the lesson when a "Book" button is used, and guess the visitor's time zone
     const what = document.getElementById('bwhat');
     const pick = (name) => { const o = [...what.options].find((x) => x.value.startsWith(name)); if (o) what.value = o.value; };
-    document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
+    document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => { pick(a.dataset.pick); drawFee(); }));
     // fees: the region (India or outside India) is set from the visitor's location and shown read-only.
     // If the location can't be found, the visitor picks it. Only that region's price is shown.
     let detected = '', region = '';
-    const showPrices = (r) => { region = r; document.querySelectorAll('.price').forEach((el) => { el.querySelector('.pv').textContent = el.dataset[r] || 'Fee on request'; el.classList.add('shown'); }); };
+    const feeVal = document.getElementById('feeVal');
+    const drawFee = () => { const o = what.selectedOptions[0]; feeVal.textContent = region ? (o.dataset[region] || 'Fee on request') : 'Pick where you are joining from'; feeVal.classList.toggle('wait', !region); };
+    const showPrices = (r) => { region = r; drawFee(); };
+    what.addEventListener('change', drawFee);
     const names = { india: 'India', abroad: 'Outside India' };
     const manual = () => {
-      document.getElementById('whereAuto').hidden = true; document.getElementById('wherePick').hidden = false;
+      document.getElementById('whereAuto').hidden = true; document.getElementById('wherePick').hidden = false; drawFee();
       document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('click', () => {
         document.querySelectorAll('[data-region]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         document.querySelector('.where-hint').hidden = true; showPrices(b.dataset.region);
@@ -341,7 +348,12 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .price .pv { color: var(--muted); }
   .price:not(.shown) .pv { opacity: .5; }
   .price.shown .pv { color: inherit; }
-  .where { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin-bottom: 22px; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
+  .fee-box { display: grid; gap: 12px; border: 1px solid var(--night-dk); background: rgba(255,255,255,.5); padding: 16px 18px; }
+  .fee-main { display: flex; align-items: baseline; gap: 14px; }
+  .fee-main b { font-size: var(--fs-lead); font-weight: 600; color: var(--night-dk); }
+  .fee-main b.wait { font-size: var(--fs-small); font-weight: 400; color: var(--rose); }
+  .fee-box .fare { margin: 0; }
+  .where { display: flex; align-items: center; flex-wrap: wrap; gap: 0; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; }
   .where-q { color: var(--muted); margin-right: 14px; }
   .where-auto { border: 1px solid var(--night-dk); background: var(--night-dk); color: var(--cream); padding: 9px 14px; }
   .where-pick { display: inline-flex; align-items: center; flex-wrap: wrap; }
