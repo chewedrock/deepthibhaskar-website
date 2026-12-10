@@ -26,3 +26,11 @@ Events marked "Free" don't block time; all-day "Busy" events block the whole day
 Until it's set, the page shows the usual week from `src/data/lessons.js`.
 
 `/api/where` uses Vercel's IP country to pre-select "India" or "Outside India" on the lessons page.
+
+## The visitor's sky
+
+The background follows the visitor's own weather, time of day and season. `/api/sky` takes their city-level
+location from Vercel's IP headers and asks MET Norway's free Locationforecast API for the current weather
+(no key needed). The page then sets `data-sky` (clear, cloudy, rain, snow, fog, storm), `data-time`
+(dawn, day, golden, dusk, night, from the visitor's clock) and `data-season` (by month and hemisphere) on `<html>`.
+Preview any mix with e.g. `/?sky=snow&time=night&season=winter`.

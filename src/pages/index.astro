@@ -23,7 +23,7 @@ const heroClouds = [cloud(-20, -60, 900, 'far', .9), cloud(45, 260, 1000, 'far',
       <!-- HERO: night sky -->
       <section class="hero stars" id="top">
         {heroClouds.map((c) => <div class={`cloud ${c.k}`} style={`left:${c.l}%;top:${c.t}px;width:${c.w}px;opacity:${c.o}`} aria-hidden="true"></div>)}
-        <p class="hm hm-tr">Bengaluru, IN<br />12.97° N · 77.59° E</p>
+        <p class="hm hm-tr">Bengaluru, IN<br />12.97° N · 77.59° E<span class="sky-note" id="skyNote"></span></p>
         <div class="hero-inner">
           <p class="sr">{site.name}</p>
           <h1 class="script hero-title"><span class="h1a">sing,</span><span class="h1b">listen</span><span class="h1c">&amp; learn</span></h1>
