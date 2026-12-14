@@ -313,7 +313,7 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .checks { display: flex; flex-wrap: wrap; gap: 6px; }
   .chk { position: relative; cursor: pointer; }
   .chk input { position: absolute; opacity: 0; }
-  .chk span { display: inline-block; font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 7px 12px; color: var(--night-dk); }
+  .chk span { display: inline-block; background: var(--panel); font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line); padding: 7px 12px; color: var(--night-dk); }
   .chk input:checked + span { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
   .chk input:focus-visible + span { outline: 2px solid var(--night); outline-offset: 2px; }
   .bform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -340,12 +340,12 @@ const clouds = [cloud(-14, -40, 820, 'far', .9), cloud(55, 40, 560, 'pink'), clo
   .av-intro { max-width: 520px; }
   .av-tz { display: flex; }
   .av-tz[hidden] { display: none; }
-  .av-tz button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
+  .av-tz button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: var(--panel); border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
   .av-tz button + button { border-left: 0; }
   .av-tz button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
   .av-ctl { display: flex; gap: 12px; flex-wrap: wrap; }
   .av-wk { display: flex; }
-  .av-wk button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: transparent; border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
+  .av-wk button { font-family: var(--mono); font-size: var(--fs-meta); letter-spacing: .1em; text-transform: uppercase; background: var(--panel); border: 1px solid var(--line); color: var(--night-dk); padding: 7px 12px; cursor: pointer; }
   .av-wk button + button { border-left: 0; }
   .av-wk button[aria-pressed='true'] { background: var(--night-dk); color: var(--cream); border-color: var(--night-dk); }
   .av-loading { text-align: left !important; color: var(--muted); padding: 20px 0 !important; }
