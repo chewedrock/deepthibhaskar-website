@@ -26,7 +26,7 @@ export const feature = {
   text: 'An intimate concert of lullabies from across India, inviting listeners to put their worries to bed for a while. Deepthi and Akash Narendran began collecting lullabies in December 2018 and first sang the set at My Bodhi Tree, Bangalore, in 2019, where listeners were welcome to stretch out and drift off. It has since been streamed live in 3D binaural audio.',
   press: { label: 'Read “Sing Me to Sleep”, Open Magazine', url: 'https://openthemagazine.com/feature/sing-me-to-sleep' },
   image: '/media/songs-of-sleep.webp',
-  link: 'https://nnik.in/works/songs-of-sleep',
+  link: 'https://nikhilnagaraj.in/works/songs-of-sleep',
   linkLabel: 'Watch & listen',
 };
 
@@ -40,8 +40,8 @@ export const about = [
 // Featured work cards (image grid, like a releases grid)
 export const featured = [
   // All gallery thumbnails share one size (3:2). image: '' shows a sky gradient.
-  { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nnik.in/works/strange-undertones' },
-  { title: 'Songs of Sleep', kind: 'Lullaby concert · singer & curator', year: '2020', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nnik.in/works/songs-of-sleep' },
+  { title: 'Strange Undertones', kind: 'Carnatic vocals · 16-channel sound installation', year: '2023', image: '/media/strange-undertones.webp', link: 'https://nikhilnagaraj.in/works/strange-undertones' },
+  { title: 'Songs of Sleep', kind: 'Lullaby concert · singer & curator', year: '2020', image: '/media/songs-of-sleep-poster.jpg', link: 'https://nikhilnagaraj.in/works/songs-of-sleep' },
   { title: 'Crossing Over', kind: 'Music & sound design · First Drop Theatre', year: '2024', image: '', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
   { title: 'The Day the Crayons Quit', kind: 'Theatre for young audiences · Jugaad Co.', year: 'Now', image: '', link: '#work' },
 ];
@@ -54,7 +54,7 @@ export const work = [
   { year: '2025', title: 'Spiralling into Desire', company: 'Bangalore International Centre', role: 'Sound · movement and video work', kind: 'music', link: 'https://bangalore.explocity.com/events-in-bangalore/spiralling-into-desire-a-movement-x-video-exploration-of-how-we-hold-desire-in-our-bodies-for-ages-16/' },
   { year: '2024', title: 'Crossing Over', company: 'First Drop Theatre', role: 'Music, sound design & vocals', kind: 'music', link: 'https://theatreroom.medium.com/crossing-over-first-drop-theatres-anthology-turns-the-spotlight-on-palliative-care-9a9b8d0e3fe4' },
   { year: '2023', title: 'Bangalore Literature Festival', company: 'Bengaluru', role: 'Featured artist', kind: 'music', link: 'https://bangaloreliteraturefestival.org/participant/deepthi-bhaskar/' },
-  { year: '2023', title: 'Strange Undertones', company: 'Arts House, Melbourne', role: 'Carnatic vocals & music consultant', kind: 'music', link: 'https://nnik.in/works/strange-undertones' },
+  { year: '2023', title: 'Strange Undertones', company: 'Arts House, Melbourne', role: 'Carnatic vocals & music consultant', kind: 'music', link: 'https://nikhilnagaraj.in/works/strange-undertones' },
   { year: '2022', title: 'Ceremony of Longing', company: '', role: 'Vocal coach', kind: 'music' },
   { year: '2021', title: 'Amma Makkalu Yellinda Bartaare', company: '', role: 'Music design', kind: 'music' },
   { year: '2019 –', title: 'Citylamps', company: 'Bangalore', role: 'Co-founder, performer', kind: 'theatre' },
